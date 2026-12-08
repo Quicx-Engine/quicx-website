@@ -2,9 +2,9 @@
 
 > Quicx is a task queue daemon written in C for devices and servers with little memory. You give it a memory budget at startup; it never uses more, and when the budget is full it keeps the most valuable work: a task can evict a less valuable waiting task, but only when its allocator proves the freed memory fits the new one. As far as its author found, no other task queue does this.
 
-Quicx runs a single-threaded event loop (epoll/kqueue) on top of apool, an adaptive page allocator: the budget is mapped once, and 16 KiB pages go to whichever block sizes the traffic sends and come back when they empty. A task is one block, a 64-byte record with its payload behind it. Tasks carry a value level from 0 to 15; workers get the highest level first, and level 15 is never evicted. Clients speak QXP, the Quicx Protocol, its own compact binary protocol (6-byte header, 13 message types). There is a Java client, dev.quicx:quicx-client, on Maven Central. Current version: 2.1.0. Started on 2 April 2026 by Dimitar Anastasov; open source under MIT.
+Quicx runs a single-threaded event loop (epoll/kqueue) on top of apool, an adaptive page allocator: the budget is mapped once, and 16 KiB pages go to whichever block sizes the traffic sends and come back when they empty. A task is one block, a 64-byte record with its payload behind it. Tasks carry a value level from 0 to 15; workers get the highest level first, and level 15 is never evicted. Clients speak QXP, the Quicx Protocol, its own compact binary protocol (6-byte header, 13 message types). There is a Java client, dev.quicx:quicx-client, on Maven Central, and a C client, libquicx, with no malloc. Delivery is at-least-once: a task whose worker disconnects goes to the next worker. Current version: 2.2.0. Started on 2 April 2026 by Dimitar Anastasov; open source under MIT.
 
-## Measured (Quicx 2.0 and 2.1)
+## Measured (Quicx 2.0 to 2.2)
 
 Measured with scripts in the repository on an Apple M4 Pro (macOS, arm64) and an Intel Core i3-2100 (2 cores / 4 threads, Ubuntu 24.04). Every number has a script and raw output next to it (docs/README.md in the repository maps them).
 
@@ -13,8 +13,8 @@ Measured with scripts in the repository on an Apple M4 Pro (macOS, arm64) and an
 - Several daemons: on the i3, two daemons pinned to two cores did 35,000 tasks/s against 18,200 for one (1.92x); filling one of ten daemons left the other nine untouched.
 - Throughput and latency: 81,900 tasks/sec end to end on one thread on the M4 Pro, 49 µs median, 98 µs p99; 19,000 tasks/sec on the i3.
 - Memory: 1,056 KB idle, 9,088 KB with the queue full, 2,080 KB after the burst drains (macOS phys_footprint).
-- Size: about 36 KB on Linux (36 KB arm64, 37 KB x86-64 release binaries), no runtime dependencies, about 3,200 lines of C.
-- Tests: 155 unit checks and 27 end-to-end checks, passing on macOS arm64 and Linux x86-64.
+- Size: about 35 KB on Linux (35 KB arm64, 37 KB x86-64 release binaries), no runtime dependencies, about 3,400 lines of C.
+- Tests: 155 unit checks, 42 end-to-end checks and 26 checks of the C client, passing on macOS arm64 and Linux x86-64 and aarch64.
 
 ## Research
 
@@ -22,7 +22,7 @@ A simulation of the admission rule with ten ways of learning a task's value from
 
 ## Limitations
 
-Quicx is an in-memory broker, not a durable one. No persistence (a restart empties the queue), no redelivery if a worker dies mid-task, no retries or dead-lettering, no delayed or named queues. Payloads are at most 1,024 bytes by default (up to 16,320 with a custom build). One daemon uses one core; run one per core. No hard real-time deadlines. Delivery is at-most-once; for at-least-once delivery, use beanstalkd or Redis Streams.
+Quicx is an in-memory broker, not a durable one. No persistence (a restart empties the queue), no retry of a task a worker answers FAILED, no dead-lettering, no delayed or named queues. Payloads are at most 1,024 bytes by default (up to 16,320 with a custom build). One daemon uses one core; run one per core. No hard real-time deadlines. Delivery is at-least-once since 2.2.0; for tasks that must survive a restart, use beanstalkd or Redis Streams.
 
 ## Docs
 - [Installation](https://quicx.dev/docs/installation): one-line install, checksums, pinning a version
@@ -34,6 +34,7 @@ Quicx is an in-memory broker, not a durable one. No persistence (a restart empti
 - [Benchmarks](https://quicx.dev/docs/benchmarks): measured results on two machines, value-aware admission, several daemons
 - [CLI reference](https://quicx.dev/docs/cli-reference): start, stop, status, version, several daemons per machine
 - [Java client](https://quicx.dev/docs/java-client): dev.quicx:quicx-client for Maven and Gradle; QuicxClient and QuicxWorker API, threading, errors, compatibility
+- [C client](https://quicx.dev/docs/c-client): libquicx, two files of C with no malloc; producer and worker API, return codes, threads, delivery
 - [Limitations](https://quicx.dev/docs/limitations): what Quicx does not do
 - [Changelog](https://quicx.dev/docs/changelog): what changed in each release
 

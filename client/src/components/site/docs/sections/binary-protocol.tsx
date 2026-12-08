@@ -155,8 +155,9 @@ export function BinaryProtocolSection() {
           <strong>QXP</strong> (the Quicx Protocol) is Quicx&rsquo;s own protocol, designed by
           Dimitar Anastasov for Quicx. Producers, workers and the <InlineCode>quicx</InlineCode>{" "}
           CLI all speak it; the{" "}
-          <Link href="/docs/java-client">Java client, dev.quicx:quicx-client</Link>, is one
-          implementation of it, and this page is enough to write another in any language. To see
+          <Link href="/docs/java-client">Java client, dev.quicx:quicx-client</Link>, and{" "}
+          <Link href="/docs/c-client">libquicx, the C client</Link>, are two implementations of
+          it, and this page is enough to write another in any language. To see
           the frames below at work, run the{" "}
           <Link href="/docs/quick-start">quick start with a Java producer and worker</Link>.
         </p>
@@ -185,6 +186,13 @@ export function BinaryProtocolSection() {
           either read by <InlineCode>handle_readable</InlineCode> (<InlineCode>server.c</InlineCode>)
           or written by <InlineCode>daemon_handle_message</InlineCode> (
           <InlineCode>daemon.c</InlineCode>).
+        </p>
+        <p>
+          A frame may arrive in pieces, over a slow link or a weak radio. Since 2.2.0 the daemon
+          reads what has arrived, remembers how far that frame has got and serves the other
+          connections until the rest comes, so a slow sender holds up nobody else. A SUBMIT&rsquo;s
+          payload is read straight into its task&rsquo;s block. A client that stops reading its
+          replies is disconnected instead of waited for.
         </p>
         <p>
           Connections aren&rsquo;t only producer or worker, either. As of v1.0.3 the TCP
@@ -313,12 +321,12 @@ export function BinaryProtocolSection() {
         />
         <Payload hex="0x04" name="MSG_READY" direction="worker → daemon"
           layout={`(no payload, length = 0)`}
-          example={`Sent once per connection, immediately after connect, to register\nthe socket as an idle worker.`}
+          example={`Sent once per connection, immediately after connect, to register\nthe socket as an idle worker. A second READY on the same connection\nis ignored (2.2.0).`}
           extra={
             <p className="text-[13.5px] leading-relaxed text-quicx-muted">
               Registers the connection (<InlineCode>worker_add</InlineCode>) and tags it{" "}
               <InlineCode>CONN_WORKER</InlineCode>, then calls{" "}
-              <InlineCode>try_dispach</InlineCode> in case work is already queued. If a task is
+              <InlineCode>try_dispatch</InlineCode> in case work is already queued. If a task is
               waiting, <InlineCode>MSG_TASK</InlineCode>{" "}follows immediately. There&rsquo;s no ack
               on success; if nothing is queued, the worker just stays blocked reading until a
               task arrives later.
@@ -330,11 +338,12 @@ export function BinaryProtocolSection() {
           example={`Worker reports success for task_id.`}
           extra={
             <p className="text-[13.5px] leading-relaxed text-quicx-muted">
-              The daemon marks the worker idle, clears <InlineCode>current_fd</InlineCode>, bumps{" "}
-              <InlineCode>stats_task_completed</InlineCode>, redispatches, and forwards{" "}
-              <InlineCode>protocol_send_done(producer_fd, task_id)</InlineCode> to the producer
-              that submitted the task. Parsing is now strict: exactly 4 bytes, or the frame is
-              rejected.
+              Accepted only for the task this worker holds; any other id gets{" "}
+              <InlineCode>MSG_ERROR</InlineCode> 0x02 and changes nothing (2.2.0). The daemon
+              forwards <InlineCode>protocol_send_done(producer_fd, task_id)</InlineCode> to the
+              producer that submitted the task, frees the task&rsquo;s block, marks the worker
+              idle, bumps <InlineCode>stats_task_completed</InlineCode> and dispatches the next
+              task. Parsing is strict: exactly 4 bytes, or the frame is rejected.
             </p>
           }
         />
@@ -350,13 +359,16 @@ export function BinaryProtocolSection() {
           example={`reason is a UTF-8 string propagated verbatim to the producer,\nand logged by the daemon.`}
           extra={
             <p className="text-[13.5px] leading-relaxed text-quicx-muted">
-              Worker reports failure with a reason string. The daemon forwards it as-is to the
-              producer via <InlineCode>Worker.current_fd</InlineCode> (
-              <InlineCode>protocol_send_failed</InlineCode>, <InlineCode>daemon.c:87</InlineCode>
-              ), bumps <InlineCode>stats_task_failed</InlineCode>, and redispatches the worker.
-              The reason is capped at <InlineCode>PROTOCOL_MAX_FAIL_REASON_MSG</InlineCode> (64
-              bytes), validated against the buffer bound, and NUL-terminated by the daemon
-              before forwarding.
+              Worker reports failure with a reason string. Like <InlineCode>MSG_DONE</InlineCode>,
+              it is accepted only for the task the worker holds. The daemon forwards it as-is to
+              the producer (<InlineCode>protocol_send_failed</InlineCode>), frees the block, bumps{" "}
+              <InlineCode>stats_task_failed</InlineCode> and dispatches the next task. The reason
+              is capped at <InlineCode>PROTOCOL_MAX_FAIL_REASON_MSG</InlineCode> (64 bytes),
+              validated against the buffer bound, and NUL-terminated by the daemon before
+              forwarding. The daemon sends <InlineCode>MSG_FAILED</InlineCode> itself with two
+              reasons: <InlineCode>evicted</InlineCode>, when a more valuable task took the
+              memory, and <InlineCode>worker lost</InlineCode>, when four workers disconnected
+              while holding the task.
             </p>
           }
         />
@@ -365,8 +377,10 @@ export function BinaryProtocolSection() {
           example={`Mirror of MSG_SUBMIT with the task id prepended. The worker dispatches\nby type and replies with MSG_DONE or MSG_FAILED carrying the same id.`}
           extra={
             <p className="text-[13.5px] leading-relaxed text-quicx-muted">
-              Sent by <InlineCode>try_dispach</InlineCode> (<InlineCode>dispacher.c:22</InlineCode>
-              ) when a queued task is handed to an idle worker.
+              Sent by <InlineCode>try_dispatch</InlineCode> (<InlineCode>dispatcher.c</InlineCode>)
+              when a queued task is handed to an idle worker. Since 2.2.0 the worker holds the
+              task until it answers: if its connection closes first, the task goes back to the
+              front of its level and the next worker gets it, so delivery is at-least-once.
             </p>
           }
         />
@@ -414,9 +428,10 @@ export function BinaryProtocolSection() {
           example={`Request for pool, queue and worker stats.`}
           extra={
             <p className="text-[13.5px] leading-relaxed text-quicx-muted">
-              Sent over the Unix socket at <InlineCode>/tmp/quicx.sock</InlineCode>, not the TCP
-              port producers and workers use. <InlineCode>quicx status</InlineCode> is the only
-              sender.
+              <InlineCode>quicx status</InlineCode> sends it over the Unix socket at{" "}
+              <InlineCode>/tmp/quicx.sock</InlineCode>. The daemon answers it on the TCP port
+              too, which is how libquicx&rsquo;s <InlineCode>quicx_get_stats</InlineCode> reads
+              the counters.
             </p>
           }
         />

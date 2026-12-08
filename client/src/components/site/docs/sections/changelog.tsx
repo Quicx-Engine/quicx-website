@@ -69,9 +69,21 @@ export function ChangelogSection() {
 
         <ul className="space-y-10">
           <Release
+            version="v2.2.0"
+            date="2026-12-09"
+            status="Current"
+            highlights={[
+              "libquicx, a C client: two files, POSIX sockets only and no malloc, so the same code builds for a robot's Linux board and for a server. Producers submit with value levels and read results; workers take one task at a time. 26 checks run against a real daemon.",
+              "Delivery is at-least-once. A worker holds its task until it answers DONE or FAILED; if it disconnects first, the task goes to the next worker, and after four lost workers the producer gets FAILED with the reason worker lost. Worker is still 32 bytes, so the capacity numbers do not change.",
+              "The daemon never waits on one client. A frame that arrives in pieces is read as it comes while every other client is served, and the payload still goes straight into its task's block. A client that sent one frame a byte at a time used to hold up another client's HEARTBEAT for 7.74 s. A client that stops reading its replies is disconnected.",
+              "Fixed: READY twice on one connection left a second worker behind that took the next task to a closed socket. DONE and FAILED are now accepted only for the task the worker holds, and SIGPIPE can no longer stop the daemon.",
+              "Release binaries are 35,184 bytes on Linux arm64 and 37,240 on x86-64. 42 end-to-end checks, up from 27, pass on macOS and Linux.",
+            ]}
+          />
+          <Release
             version="v2.1.0"
             date="2026-11-10"
-            status="Current"
+            status="Stable"
             highlights={[
               "Value-aware admission: MSG_SUBMIT_VALUED (0x0D) carries a level from 0 to 15, higher levels are dispatched first, and with admission = value a full budget evicts a waiting task of a lower level, but only when apool proves its memory fits the new task. Level 15 is never evicted. 100 % of valuable tasks done under overload, against 31.6 % for a queue that refuses.",
               "Each port has its own CLI socket and pid file, and status and stop take --port, so several daemons run side by side; on two cores, two pinned daemons did 1.92 times the work of one.",

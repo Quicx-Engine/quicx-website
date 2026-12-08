@@ -88,7 +88,7 @@ function ArchitectureSvg() {
         viewBox={`0 0 ${W} ${H}`}
         className="relative block h-auto w-full"
         role="img"
-        aria-label="Quicx system architecture, with one task traced: a producer submits it, the daemon acknowledges and claims one apool block for it, the dispatcher hands it to a worker and frees the block, and the worker's MSG_DONE goes back to the producer."
+        aria-label="Quicx system architecture, with one task traced: a producer submits it, the daemon acknowledges and claims one apool block for it, the dispatcher hands it to a worker, and the worker's MSG_DONE goes back to the producer and frees the block."
         style={{ "--cycle": `${CYCLE_S}s` } as React.CSSProperties}
       >
         <defs>

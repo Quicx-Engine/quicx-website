@@ -38,7 +38,7 @@ export const sectionMeta: Record<string, SectionMeta> = {
     lede: "Start the daemon with a 256 KiB memory budget, run a Java worker and a producer that gives its tasks value levels, then fill the budget and watch Quicx keep the valuable task. About a minute, with no build tool: Java 11 runs each file straight from source.",
     description: "Run Quicx in a minute: start the daemon with a memory budget, submit Java tasks with value levels, run a worker, then watch a full budget evict.",
     seoTitle: "Quicx Quick Start: First Task Queue in Java in 60 Seconds",
-    updated: "2026-11-20",
+    updated: "2026-12-09",
     toc: [
       { id: "qs-daemon", label: "Start the daemon" },
       { id: "qs-client", label: "Get the Java client" },
@@ -92,7 +92,7 @@ export const sectionMeta: Record<string, SectionMeta> = {
     title: "QXP Protocol",
     lede: "QXP, the Quicx Protocol, is the wire format designed for Quicx. Every frame is a 6-byte header followed by a variable-length payload. The daemon reads the length first, so parsing a frame is a couple of pointer reads.",
     description: "QXP, the Quicx Protocol: every frame is a 6-byte header plus a variable-length payload. No framing ambiguity, no text encoding, just pointer reads.",
-    updated: "2026-11-20",
+    updated: "2026-12-09",
     toc: [
       { id: "protocol-participants", label: "Participants & transport" },
       { id: "protocol-frame-header", label: "Frame header" },
@@ -107,7 +107,7 @@ export const sectionMeta: Record<string, SectionMeta> = {
     title: "Benchmarks",
     lede: "81,900 tasks/sec end to end at 49 µs median, and 46,593 tasks of 100 B in 8 MiB where 1.0.4 held 655. Measured on an Apple M4 Pro and a 2011 Intel i3 on Linux with the same scripts; anything not measured here is labelled with its provenance.",
     description: "Quicx 2.0 benchmarks on macOS and Linux: 81,900 tasks/sec at 49 µs median, 71× the capacity of 1.0.4 in 8 MiB, memory returned after bursts.",
-    updated: "2026-11-20",
+    updated: "2026-12-09",
     toc: [
       { id: "reference-run", label: "Reference run" },
       { id: "bench-throughput", label: "Throughput" },
@@ -126,9 +126,9 @@ export const sectionMeta: Record<string, SectionMeta> = {
     num: "§ 02.05",
     kicker: "Core Concepts",
     title: "Limitations",
-    lede: "Quicx is a fast in-memory broker, not a durable one. No persistence, no redelivery, no retries, no delays, one core per daemon. Part of the latency advantage is work Quicx is not doing, and this page lists it.",
-    description: "Quicx is a fast in-memory broker, not a durable one: no persistence, no redelivery, no retries, no delays, one core per daemon. Exactly what it does not do.",
-    updated: "2026-11-11",
+    lede: "Quicx is a fast in-memory broker, not a durable one. No persistence, no retry after a worker answers FAILED, no delays, one core per daemon. Part of the latency advantage is work Quicx is not doing, and this page lists it.",
+    description: "Quicx is a fast in-memory broker, not a durable one: no persistence, no retry after a failure, no delays, one core per daemon. What it does not do.",
+    updated: "2026-12-09",
     toc: [
       { id: "not-implemented", label: "What Quicx does not do" },
       { id: "feature-matrix", label: "Feature for feature" },
@@ -150,7 +150,7 @@ export const sectionMeta: Record<string, SectionMeta> = {
     lede: "dev.quicx:quicx-client 2.1.0 is a small, dependency-free Java 11+ library. QuicxClient submits tasks, with value levels if you want, and can wait for their result; QuicxWorker runs them, reconnecting and reporting on its own.",
     description: "dev.quicx:quicx-client 2.1.0 for Maven and Gradle, Java 11+: QuicxClient and QuicxWorker API, error handling, threading and compatibility.",
     seoTitle: "Quicx Java Client (Maven/Gradle): Setup and API Reference",
-    updated: "2026-11-20",
+    updated: "2026-12-09",
     toc: [
       { id: "java-build-setup", label: "Add it to your build" },
       { id: "java-compatibility", label: "Compatibility" },
@@ -183,7 +183,7 @@ export const sectionMeta: Record<string, SectionMeta> = {
     kicker: "Reference",
     title: "Changelog",
     lede: "Quicx follows semver. A breaking change to the wire protocol, the config file or the memory model bumps the major version; new message types are additive and bump minor. Patch releases are build-or-docs-only.",
-    updated: "2026-11-11",
+    updated: "2026-12-09",
     toc: [],
   },
 };

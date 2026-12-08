@@ -133,7 +133,7 @@ export const MEMORY_BY_MACHINE = [
 export const FOOTPRINT = [
   { label: "binary", value: "54.9 KB", note: "-O2, stripped of nothing" },
   { label: "runtime dependencies", value: "none", note: "" },
-  { label: "source", value: "~3,200 lines", note: "of C" },
+  { label: "source", value: "~3,400 lines", note: "of C" },
   { label: "threads", value: "1", note: "" },
 ] as const;
 
@@ -164,27 +164,22 @@ export const METHODOLOGY = [
   },
 ] as const;
 
-export const LIMITATIONS = [
+export const LIMITATIONS: readonly { title: string; body: string; status?: string }[] = [
   {
     title: "Persistence",
     body: "A restart loses everything queued.",
   },
   {
-    title: "Redelivery",
-    body: "If a worker dies mid-task, the task is lost and the producer is not notified.",
-    status: "In progress",
-  },
-  {
-    title: "Retries",
-    body: "No automatic retry, no dead-lettering.",
+    title: "Retries after a failure",
+    body: "A task whose worker disconnects goes to the next worker, up to four times. A task a worker answers FAILED is not run again, and there is no dead-lettering.",
   },
   {
     title: "Delays, named queues",
     body: "One queue with 16 value levels (a FIFO per level, highest first); no delayed tasks and no named queues.",
   },
   {
-    title: "Client libraries beyond Java",
-    body: "dev.quicx:quicx-client is the only one. Every other language talks QXP, the Quicx Protocol, directly. It is documented and small.",
+    title: "Client libraries beyond Java and C",
+    body: "There are two: dev.quicx:quicx-client for Java and libquicx for C. Every other language talks QXP, the Quicx Protocol, directly. It is documented and small.",
   },
   {
     title: "Payloads above 1 KB",
@@ -194,7 +189,7 @@ export const LIMITATIONS = [
     title: "Multiple cores",
     body: "One daemon uses one core. Run one daemon per core: on a two-core Linux machine, two pinned daemons did 1.92 times the work of one, and each part of a device can have its own budget.",
   },
-] as const;
+];
 
 /** Only the Quicx row was measured here. Everything else is reported elsewhere. */
 export const COMPARISON = [
@@ -239,13 +234,13 @@ export const FEATURE_MATRIX = {
   columns: ["Quicx", "beanstalkd", "Redis Streams", "RabbitMQ"],
   rows: [
     { label: "memory bound", values: ["exact, configured", "none", "cap + eviction", "none"] },
-    { label: "binary size", values: ["55 KB", "~", "~1 MB+", "large"] },
+    { label: "binary size", values: ["35 KB", "~", "~1 MB+", "large"] },
     { label: "dependencies", values: ["none", "libevent", "none", "Erlang/OTP"] },
     {
       label: "delivery",
-      values: ["at-most-once", "at-least-once", "at-least-once", "at-least-once"],
+      values: ["at-least-once", "at-least-once", "at-least-once", "at-least-once"],
     },
-    { label: "survives worker crash", values: ["no", "yes (TTR)", "yes", "yes"] },
+    { label: "survives worker crash", values: ["yes", "yes (TTR)", "yes", "yes"] },
     { label: "persistence", values: ["no", "optional", "yes", "yes"] },
     { label: "multi-core", values: ["no", "no", "partial", "yes"] },
   ],

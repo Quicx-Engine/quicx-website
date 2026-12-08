@@ -19,8 +19,8 @@ export function HonestLimits() {
                 Some of the speed is work it is skipping.
               </p>
               <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.65] text-quicx-muted">
-                Quicx is a fast in-memory broker, not a durable one. If you need at-least-once
-                delivery, use beanstalkd or Redis Streams. If you need an exact memory ceiling, keep
+                Quicx is a fast in-memory broker, not a durable one. If your tasks must survive a
+                restart, use beanstalkd or Redis Streams. If you need an exact memory ceiling, keep
                 reading.
               </p>
             </div>

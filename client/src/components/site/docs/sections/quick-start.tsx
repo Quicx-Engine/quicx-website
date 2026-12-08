@@ -506,8 +506,8 @@ ran thumbnail #2451 img-2447`}
             value-aware eviction under overload, all measured.
           </li>
           <li>
-            <Link href="/docs/limitations">Limitations</Link>: no persistence, at-most-once
-            delivery, and everything else Quicx deliberately does not do.
+            <Link href="/docs/limitations">Limitations</Link>: no persistence, no retry after a
+            failure, and everything else Quicx deliberately does not do.
           </li>
           <li>
             <Link href="/docs/binary-protocol">QXP protocol</Link>: the frames behind every call

@@ -46,8 +46,8 @@ export function LimitationsSection() {
         variant="warn"
         title="Some of the speed is work that isn't happening"
       >
-        A queue that never writes to disk, never tracks an in-flight lease and
-        never retries has less to do per task than one that does. That is a real
+        A queue that never writes to disk has less to do per task than one that
+        does. That is a real
         part of why the numbers on{" "}
         <Link
           href="/docs/benchmarks"
@@ -55,7 +55,7 @@ export function LimitationsSection() {
         >
           Benchmarks
         </Link>{" "}
-        look the way they do. If you need at-least-once delivery, use{" "}
+        look the way they do. If your tasks must survive a restart, use{" "}
         <InlineCode>beanstalkd</InlineCode> or Redis Streams.
       </Callout>
 
@@ -81,8 +81,8 @@ export function LimitationsSection() {
           If your tasks are
           cheap, local, replayable from the source of truth, and you would
           rather have a hard memory ceiling than durable delivery, Quicx fits.
-          If losing a task on a worker crash is unacceptable, it does not, whatever the
-          benchmarks say.
+          If losing the queued tasks on a restart is unacceptable, it does not, whatever
+          the benchmarks say.
         </p>
       </Prose>
     </section>

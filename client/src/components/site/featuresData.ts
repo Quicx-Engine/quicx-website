@@ -72,11 +72,11 @@ export const features: Feature[] = [
     title: "One binary, one memory budget.",
     modalTitle: "One binary and one memory budget",
     shortSummary:
-      "A single binary of about 36 KB on Linux that never goes past the memory budget you set and gives back what a burst used. Measured: 1,056 KB idle, 2,080 KB after a full burst drains.",
+      "A single binary of about 35 KB on Linux that never goes past the memory budget you set and gives back what a burst used. Measured: 1,056 KB idle, 2,080 KB after a full burst drains.",
     description:
-      "Quicx ships as a single stripped binary of about 36 KB on Linux, with no runtime dependencies and nothing else to install. You set a pool_size and the allocator holds the daemon to it. Memory a burst touched goes back to the OS once the queue drains.",
+      "Quicx ships as a single stripped binary of about 35 KB on Linux, with no runtime dependencies and nothing else to install. You set a pool_size and the allocator holds the daemon to it. Memory a burst touched goes back to the OS once the queue drains.",
     bullets: [
-      "About 36 KB on Linux, ~3,200 lines of C, no runtime dependencies",
+      "About 35 KB on Linux, ~3,400 lines of C, no runtime dependencies",
       "1,056 KB idle, 9,088 KB with the queue full, 2,080 KB after it drains",
       "v1.0.4 held 9,200 KB from the moment it started",
       "Peak use 2.8 % of the default 8 MiB budget under the throughput load",

@@ -462,11 +462,15 @@ public static void main(String[] args) {
           <InlineCode>maxBody(N)</InlineCode> on the client to match.
         </p>
         <p>
-          Delivery is at-most-once. The daemon frees a task as soon as it hands it to a worker,
-          so if that worker dies mid-task, nothing is reported back and a{" "}
-          <InlineCode>submitAndWait</InlineCode> ends with its timeout. For large data, put the
-          data where your workers can read it and send its path or id as the payload. What else
-          Quicx leaves out is listed in <Link href="/docs/limitations">Limitations</Link>.
+          With quicxd 2.2.0 and later, delivery is at-least-once. A worker holds its task until
+          it answers, and if the worker dies mid-task the task goes to the next worker, so a task
+          can run twice and a <InlineCode>QuicxWorker</InlineCode> handler should be safe to
+          repeat. After four lost workers the producer gets a failed result with the reason{" "}
+          <InlineCode>worker lost</InlineCode>. Older daemons free a task as soon as they hand it
+          to a worker, so there a dead worker means no result and a{" "}
+          <InlineCode>submitAndWait</InlineCode> that ends with its timeout. For large data, put
+          the data where your workers can read it and send its path or id as the payload. What
+          else Quicx leaves out is listed in <Link href="/docs/limitations">Limitations</Link>.
         </p>
       </Prose>
 
