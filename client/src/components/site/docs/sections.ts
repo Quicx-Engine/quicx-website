@@ -10,6 +10,7 @@ import { BenchmarksSection } from "@/components/site/docs/sections/benchmarks";
 import { LimitationsSection } from "@/components/site/docs/sections/limitations";
 import { CliReferenceSection } from "@/components/site/docs/sections/cli-reference";
 import { JavaClientSection } from "@/components/site/docs/sections/java-client";
+import { CClientSection } from "@/components/site/docs/sections/c-client";
 import { ChangelogSection } from "@/components/site/docs/sections/changelog";
 
 export { sectionMeta, sectionSlugs } from "@/components/site/docs/sections-meta";
@@ -119,6 +120,16 @@ export const nav: DocsNavGroup[] = [
         ],
       },
       {
+        id: "c-client",
+        label: "C Client",
+        toc: [
+          { id: "c-build", label: "Add it to your build" },
+          { id: "c-producer", label: "A producer" },
+          { id: "c-worker", label: "A worker" },
+          { id: "c-errors", label: "Return codes" },
+        ],
+      },
+      {
         id: "changelog",
         label: "Changelog",
         toc: [],
@@ -138,5 +149,6 @@ export const sectionComponents: Record<string, ComponentType> = {
   "limitations": LimitationsSection,
   "cli-reference": CliReferenceSection,
   "java-client": JavaClientSection,
+  "c-client": CClientSection,
   "changelog": ChangelogSection,
 };

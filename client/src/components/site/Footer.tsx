@@ -37,6 +37,7 @@ const nav: { title: string; items: { label: string; href: string; external?: boo
       { label: "Configuration", href: "/docs/configuration" },
       { label: "CLI reference", href: "/docs/cli-reference" },
       { label: "Java client", href: "/docs/java-client" },
+      { label: "C client", href: "/docs/c-client" },
       { label: "QXP protocol", href: "/docs/binary-protocol" },
       { label: "Allocator", href: "/docs/allocator" },
     ],

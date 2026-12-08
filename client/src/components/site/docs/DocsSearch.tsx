@@ -61,6 +61,13 @@ const idToSection: Record<string, string> = {
   "java-threading": "java-client",
   "QuicxException": "java-client",
   "java-limits": "java-client",
+  "c-client": "c-client",
+  "c-build": "c-client",
+  "c-producer": "c-client",
+  "c-worker": "c-client",
+  "c-errors": "c-client",
+  "c-threads": "c-client",
+  "c-delivery": "c-client",
   "changelog": "changelog",
 };
 
@@ -113,6 +120,13 @@ const searchIndex = [
   { id: "java-threading", label: "Threading model", group: "Reference", breadcrumbs: "Reference → Java Client", keywords: "thread safe threads concurrency parallel workers executor callbacks" },
   { id: "QuicxException", label: "Error handling", group: "Reference", breadcrumbs: "Reference → Java Client", keywords: "QuicxException QuicxRejectedException QuicxConnectionException ErrorCode queue full retry error handling" },
   { id: "java-limits", label: "Limits and delivery", group: "Reference", breadcrumbs: "Reference → Java Client", keywords: "payload size maxBody at most once delivery limits" },
+  { id: "c-client", label: "C Client", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "libquicx c library posix embedded linux board no malloc quicx_client" },
+  { id: "c-build", label: "Add it to your build", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "cc gcc make libquicx static library copy files" },
+  { id: "c-producer", label: "A producer in C", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "quicx_submit quicx_next_result level submit result" },
+  { id: "c-worker", label: "A worker in C", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "quicx_next_task quicx_done quicx_failed worker" },
+  { id: "c-errors", label: "Return codes", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "QUICX_ERR_FULL QUICX_ERR_TIMEOUT QUICX_ERR_IO quicx_strerror errors" },
+  { id: "c-threads", label: "Threads and timeouts", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "thread per connection results slots dropped timeout" },
+  { id: "c-delivery", label: "Delivery and limits", group: "Reference", breadcrumbs: "Reference → C Client", keywords: "at least once worker lost evicted payload size type length" },
   { id: "changelog", label: "Changelog", group: "Reference", breadcrumbs: "Reference → Changelog", keywords: "updates versions releases history" },
 ];
 

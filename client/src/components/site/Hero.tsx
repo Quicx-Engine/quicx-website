@@ -43,6 +43,9 @@ export function Hero() {
               <TextLink href="/docs/java-client" className="text-quicx-body">
                 Java client for Maven and Gradle
               </TextLink>
+              <TextLink href="/docs/c-client" className="text-quicx-body">
+                C client for Linux boards
+              </TextLink>
             </div>
           </div>
 

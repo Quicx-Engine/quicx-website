@@ -161,8 +161,25 @@ export const sectionMeta: Record<string, SectionMeta> = {
       { id: "java-limits", label: "Limits and delivery" },
     ],
   },
-  "changelog": {
+  "c-client": {
     num: "§ 03.03",
+    kicker: "Reference",
+    title: "C Client",
+    lede: "libquicx is two files of C that talk QXP to quicxd over TCP. POSIX sockets only and no malloc, so the same code builds for a robot's Linux board and for a server. A producer submits tasks with value levels, a worker runs them one at a time.",
+    description: "libquicx, the Quicx C client: two files, POSIX sockets only, no malloc. Submit tasks with value levels, run workers, read results and stats.",
+    seoTitle: "Quicx C Client (libquicx): Setup and API Reference",
+    updated: "2026-12-09",
+    toc: [
+      { id: "c-build", label: "Add it to your build" },
+      { id: "c-producer", label: "A producer" },
+      { id: "c-worker", label: "A worker" },
+      { id: "c-errors", label: "Return codes" },
+      { id: "c-threads", label: "Threads and timeouts" },
+      { id: "c-delivery", label: "Delivery and limits" },
+    ],
+  },
+  "changelog": {
+    num: "§ 03.04",
     kicker: "Reference",
     title: "Changelog",
     lede: "Quicx follows semver. A breaking change to the wire protocol, the config file or the memory model bumps the major version; new message types are additive and bump minor. Patch releases are build-or-docs-only.",
