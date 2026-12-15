@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T10:30:04+00:00",
+  "title": "Design System: Quicx",
+  "extensions": {
+    "colorMeta": {
+      "plan-paper": {
+        "role": "neutral",
+        "displayName": "Plan Paper",
+        "tonalRamp": [
+          "#1d282f",
+          "#31434f",
+          "#445e6f",
+          "#57788e",
+          "#7a99ad",
+          "#a0b6c5",
+          "#c6d3dc",
+          "#eff3f5"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "sheet-tint": {
+        "role": "neutral",
+        "displayName": "Sheet Tint",
+        "tonalRamp": [
+          "#1d2830",
+          "#304350",
+          "#435e70",
+          "#56788f",
+          "#7999af",
+          "#9fb6c6",
+          "#c6d3dd",
+          "#eff3f5"
+        ]
+      },
+      "hull-navy": {
+        "role": "neutral",
+        "displayName": "Hull Navy",
+        "tonalRamp": [
+          "#0f293e",
+          "#184567",
+          "#226090",
+          "#2c7cba",
+          "#529cd6",
+          "#83b9e2",
+          "#b5d5ee",
+          "#eaf3fa"
+        ]
+      },
+      "body-navy": {
+        "role": "neutral",
+        "displayName": "Body Navy",
+        "tonalRamp": [
+          "#182834",
+          "#284257",
+          "#385d7a",
+          "#48779d",
+          "#6c98bc",
+          "#96b6cf",
+          "#c0d3e2",
+          "#eef3f7"
+        ]
+      },
+      "muted-navy": {
+        "role": "neutral",
+        "displayName": "Muted Navy",
+        "tonalRamp": [
+          "#1d2730",
+          "#304250",
+          "#435c6f",
+          "#56768f",
+          "#7997af",
+          "#9fb5c6",
+          "#c6d2dd",
+          "#eff3f5"
+        ]
+      },
+      "dim-navy": {
+        "role": "neutral",
+        "displayName": "Dim Navy",
+        "tonalRamp": [
+          "#20272d",
+          "#35404b",
+          "#4a5a69",
+          "#5f7487",
+          "#8195a6",
+          "#a5b3c0",
+          "#c9d2d9",
+          "#f0f2f4"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(12, 34, 51, 0.11)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(12, 34, 51, 0.24)"
+      },
+      "value-low-steel": {
+        "role": "secondary",
+        "displayName": "Steel (levels 0-4)",
+        "tonalRamp": [
+          "#20272d",
+          "#35414a",
+          "#4a5b68",
+          "#607586",
+          "#8296a6",
+          "#a6b4bf",
+          "#cad2d9",
+          "#f0f3f4"
+        ]
+      },
+      "value-std-slate": {
+        "role": "secondary",
+        "displayName": "Slate (levels 5-9)",
+        "tonalRamp": [
+          "#1b2631",
+          "#2e4052",
+          "#405973",
+          "#527393",
+          "#7694b2",
+          "#9db2c8",
+          "#c4d1de",
+          "#eff2f6"
+        ]
+      },
+      "value-high-deep": {
+        "role": "secondary",
+        "displayName": "Deep Blue (levels 10-14)",
+        "tonalRamp": [
+          "#0f273d",
+          "#194166",
+          "#235c8f",
+          "#2d76b8",
+          "#5397d5",
+          "#84b4e1",
+          "#b5d2ed",
+          "#ebf3fa"
+        ]
+      },
+      "quicx-orange": {
+        "role": "primary",
+        "displayName": "Quicx Orange (level 15, primary action)",
+        "tonalRamp": [
+          "#4c1a00",
+          "#802c00",
+          "#b23d00",
+          "#e64e00",
+          "#ff7229",
+          "#ff9a66",
+          "#ffc3a3",
+          "#ffeee5"
+        ]
+      },
+      "quicx-orange-text": {
+        "role": "primary",
+        "displayName": "Burnt Orange (orange text on paper)",
+        "tonalRamp": [
+          "#4c1800",
+          "#802700",
+          "#b23700",
+          "#e64700",
+          "#ff6b29",
+          "#ff9566",
+          "#ffc0a3",
+          "#ffede5"
+        ]
+      },
+      "quicx-orange-deep": {
+        "role": "primary",
+        "displayName": "Deep Orange (pressed)",
+        "tonalRamp": [
+          "#4c1a00",
+          "#7f2b01",
+          "#b23c01",
+          "#e44d01",
+          "#fe712a",
+          "#fe9a67",
+          "#ffc2a4",
+          "#ffeee6"
+        ]
+      },
+      "refused-red": {
+        "role": "secondary",
+        "displayName": "Refused Red (signal)",
+        "tonalRamp": [
+          "#43110a",
+          "#6f1c11",
+          "#9b2717",
+          "#c8321e",
+          "#e35745",
+          "#eb877a",
+          "#f3b7af",
+          "#fcebe9"
+        ]
+      },
+      "ink-ground": {
+        "role": "neutral",
+        "displayName": "Ink Ground",
+        "tonalRamp": [
+          "#0f293e",
+          "#184567",
+          "#226090",
+          "#2c7cba",
+          "#529cd6",
+          "#83b9e2",
+          "#b5d5ee",
+          "#eaf3fa"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Ink Raised",
+        "tonalRamp": [
+          "#10283d",
+          "#1a4365",
+          "#255e8e",
+          "#2f79b6",
+          "#5599d3",
+          "#85b6e0",
+          "#b6d3ec",
+          "#ebf3fa"
+        ]
+      },
+      "ink-raised-2": {
+        "role": "neutral",
+        "displayName": "Ink Raised 2",
+        "tonalRamp": [
+          "#11273b",
+          "#1c4263",
+          "#285c8b",
+          "#3376b2",
+          "#5997cf",
+          "#88b5dd",
+          "#b8d2eb",
+          "#ebf3f9"
+        ]
+      },
+      "ink-well": {
+        "role": "neutral",
+        "displayName": "Ink Well",
+        "tonalRamp": [
+          "#0e293e",
+          "#184468",
+          "#216091",
+          "#2a7bbb",
+          "#509cd7",
+          "#82b8e3",
+          "#b4d4ee",
+          "#eaf3fa"
+        ]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "tonalRamp": [
+          "#182834",
+          "#294257",
+          "#395d79",
+          "#49779c",
+          "#6d98ba",
+          "#97b6ce",
+          "#c1d3e2",
+          "#eef3f7"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "tonalRamp": [
+          "#1d282f",
+          "#30424f",
+          "#445c6f",
+          "#57778e",
+          "#7a98ae",
+          "#a0b5c5",
+          "#c6d3dc",
+          "#eff3f5"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "tonalRamp": [
+          "#1f272e",
+          "#33414c",
+          "#485b6b",
+          "#5c7589",
+          "#7f96a9",
+          "#a4b4c1",
+          "#c8d2da",
+          "#f0f3f5"
+        ]
+      },
+      "ink-dim": {
+        "role": "neutral",
+        "displayName": "Ink Dim",
+        "tonalRamp": [
+          "#20272d",
+          "#35414a",
+          "#4b5b68",
+          "#607486",
+          "#8295a5",
+          "#a6b4bf",
+          "#cad2d9",
+          "#f0f2f4"
+        ]
+      },
+      "ink-orange-text": {
+        "role": "primary",
+        "displayName": "Ember (orange text inside ink)",
+        "tonalRamp": [
+          "#4c1b00",
+          "#802c00",
+          "#b23e00",
+          "#e65000",
+          "#ff7329",
+          "#ff9b66",
+          "#ffc3a3",
+          "#ffeee5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 only; closing band at clamp(2.25rem, 4.4vw, 3.75rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, one colour, max 22ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Station and card titles; sheet titles at 14px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero and section introductions, 18px regular."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Measured readouts, 26px semibold tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text at 15px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case table heads, legends, field labels. Never above a heading."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons and acting links."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Codes, bay numbers, measurements only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 1px 0 rgba(12,34,51,0.04), 0 24px 48px -32px rgba(12,34,51,0.28)",
+        "purpose": "Principal drawing sheets (the tour stage, the sandbox plan) lying on the plan paper."
+      },
+      {
+        "name": "overlay",
+        "value": "0 24px 60px -12px rgba(12,34,51,0.35)",
+        "purpose": "Docs search dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals: line rise, figure print, bar growth, reveals."
+      },
+      {
+        "name": "ease-travel",
+        "value": "cubic-bezier(0.45, 0, 0.25, 1)",
+        "purpose": "Travel along a path (architecture packets)."
+      },
+      {
+        "name": "slot-ignite",
+        "value": "260ms",
+        "purpose": "A stowed slot fades from 35% to full in its value colour."
+      },
+      {
+        "name": "roll-outline",
+        "value": "420ms",
+        "purpose": "Red outline on a slot that just evicted a task."
+      },
+      {
+        "name": "roll-to-lane",
+        "value": "1100ms, cubic ease-out",
+        "purpose": "Evicted tag slides down to the lane under the hull."
+      },
+      {
+        "name": "line-rise",
+        "value": "1050ms ease-out",
+        "purpose": "Headline lines rise out of their masks."
+      },
+      {
+        "name": "num-rise",
+        "value": "820ms ease-out, 42ms per character",
+        "purpose": "Measured figures print in."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "finished state",
+        "purpose": "All sequences render their finished picture; the plan draws a static idle moment."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view: Quicx orange with hull-navy text.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Install Quicx <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 20px; border-radius:3px; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-weight:600; font-size:15px; letter-spacing:0.005em; text-decoration:none; cursor:pointer; transition: background-color 200ms, border-color 200ms; background:#ff5700; color:#0c2233; border:0; } .ds-btn-primary svg { transition: transform 200ms; } .ds-btn-primary:hover { background:#c23c00; } .ds-btn-primary:hover svg { transform: translateX(2px); } .ds-btn-primary:active { background:#c94401; } .ds-btn-primary:focus-visible { outline:2px solid #ff5700; outline-offset:3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White button framed in a strong hairline.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Quick start</a>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 20px; border-radius:3px; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-weight:600; font-size:15px; letter-spacing:0.005em; text-decoration:none; cursor:pointer; transition: background-color 200ms, border-color 200ms; background:#ffffff; color:#0c2233; border:1px solid rgba(12,34,51,0.24); } .ds-btn-secondary:hover { background:#e6ecf0; border-color:rgba(12,34,51,0.4); } .ds-btn-secondary:focus-visible { outline:2px solid #ff5700; outline-offset:3px; }"
+    },
+    {
+      "name": "Hold-to-load Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Navy ink control in the stowage plan; turns orange while held.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\"><span class=\"ds-btn-ink-dot\"></span>Hold to load</button>",
+      "css": ".ds-btn-ink { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 20px; border-radius:3px; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-weight:600; font-size:15px; letter-spacing:0.005em; text-decoration:none; cursor:pointer; transition: background-color 200ms, border-color 200ms; height:40px; padding:0 16px; gap:10px; font-size:14px; background:#0c2233; color:#ffffff; border:0; } .ds-btn-ink-dot { width:8px; height:8px; background:#ff5700; } .ds-btn-ink:hover { background:#173c5e; } .ds-btn-ink:active { background:#ff5700; color:#0c2233; } .ds-btn-ink:active .ds-btn-ink-dot { background:#0c2233; } .ds-btn-ink:focus-visible { outline:2px solid #ff5700; outline-offset:3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Navy link with a quiet navy underline that turns orange on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">How the admission run works <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link { display:inline-flex; align-items:center; gap:6px; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-weight:600; font-size:15px; color:#0c2233; text-decoration:underline; text-decoration-color:rgba(12,34,51,0.3); text-decoration-thickness:1px; text-underline-offset:5px; transition: text-decoration-color 200ms; } .ds-link svg { transition: transform 200ms; } .ds-link:hover { text-decoration-color:#ff5700; } .ds-link:hover svg { transform: translateX(2px); } .ds-link:focus-visible { outline:2px solid #ff5700; outline-offset:3px; border-radius:4px; }"
+    },
+    {
+      "name": "Install Command",
+      "kind": "custom",
+      "refersTo": "install-command",
+      "description": "Ink bar with the install one-liner and an orange copy control.",
+      "html": "<div class=\"ds-install\"><code><span class=\"ds-install-prompt\">$</span><span>curl -fsSL https://quicx.dev/install.sh | sh</span></code><button type=\"button\" class=\"ds-install-copy\" aria-label=\"Copy install command\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button></div>",
+      "css": ".ds-install { display:flex; align-items:center; gap:8px; max-width:560px; padding:6px 6px 6px 16px; border-radius:3px; background:#0c2233; color:#eef3f7; font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:13.5px; } .ds-install code { display:flex; gap:12px; flex:1; min-width:0; padding:8px 0; line-height:1.55; overflow-wrap:anywhere; font:inherit; } .ds-install-prompt { color:#8a9cab; user-select:none; } .ds-install-copy { display:flex; align-items:center; gap:6px; height:36px; padding:0 12px; border:0; border-radius:2px; background:#ff5700; color:#0c2233; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; transition: background-color 200ms; align-self:flex-start; } .ds-install-copy:hover { background:#ff7a33; } .ds-install-copy:active { background:#c94401; } .ds-install-copy:focus-visible { outline:2px solid #ff5700; outline-offset:3px; }"
+    },
+    {
+      "name": "Drawing Sheet with Header Strip",
+      "kind": "card",
+      "refersTo": "sheet-header-strip",
+      "description": "White sheet, strong hairline frame, header strip with semibold title and mono meta, ruled cells sharing borders.",
+      "html": "<figure class=\"ds-sheet\"><div class=\"ds-sheet-head\"><span class=\"ds-sheet-title\">Inside the daemon</span><span class=\"ds-sheet-meta\">3 / 7 · Stow</span></div><div class=\"ds-sheet-cells\"><div><h3>Stowed</h3><code>384</code></div><div><h3>Evicted</h3><code>227</code></div><div><h3>Refused</h3><code>450</code></div><div><h3>Asked the OS</h3><code>0 B</code></div></div></figure>",
+      "css": ".ds-sheet { margin:0; background:#ffffff; border:1px solid rgba(12,34,51,0.24); box-shadow:0 1px 0 rgba(12,34,51,0.04),0 24px 48px -32px rgba(12,34,51,0.28); color:#0c2233; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; } .ds-sheet-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 24px; padding:12px 24px; border-bottom:1px solid rgba(12,34,51,0.11); } .ds-sheet-title { font-size:14px; font-weight:600; } .ds-sheet-meta { font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:11.5px; color:#56697a; } .ds-sheet-cells { display:grid; grid-template-columns:1fr 1fr; } .ds-sheet-cells > div { padding:20px 24px 28px; } .ds-sheet-cells > div + div { border-left:1px solid rgba(12,34,51,0.11); } .ds-sheet-cells h3 { margin:0; font-size:18px; font-weight:600; } .ds-sheet-cells p { margin:4px 0 16px; font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:11.5px; color:#56697a; } .ds-sheet-cells code { font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:11.5px; color:#263f53; border:1px solid rgba(12,34,51,0.24); padding:2px 6px; } .ds-dim { display:flex; align-items:center; gap:12px; padding:16px 24px; border-top:1px solid rgba(12,34,51,0.11); font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:12px; color:#263f53; } .ds-dim b { font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-size:15px; font-weight:600; color:#0c2233; } .ds-dim-tick { width:1px; height:12px; background:rgba(12,34,51,0.6); } .ds-dim-rule { flex:1; height:1px; background:rgba(12,34,51,0.4); }"
+    },
+    {
+      "name": "Value Legend",
+      "kind": "chip",
+      "refersTo": "value-legend",
+      "description": "Square swatches of the value ramp, as shown in the stowage plan header strip.",
+      "html": "<ul class=\"ds-legend\"><li class=\"ds-legend-head\">Value level</li><li><span style=\"background:#aebbc5\"></span>0–4</li><li><span style=\"background:#56789a\"></span>5–9</li><li><span style=\"background:#173c5e\"></span>10–14</li><li><span style=\"background:#ff5700\"></span>15, never evicted</li></ul>",
+      "css": ".ds-legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0; padding:0; list-style:none; font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; font-size:12.5px; color:#445d71; } .ds-legend li { display:flex; align-items:center; gap:6px; } .ds-legend-head { color:#56697a; } .ds-legend span { width:10px; height:10px; display:inline-block; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Docs code in an ink panel with a mono title strip.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-head\">quicx.conf</div><pre><code>[memory]\npool_size = 8M</code></pre></div>",
+      "css": ".ds-code { max-width:560px; border-radius:3px; overflow:hidden; background:#0a1d2c; border:1px solid rgba(200,222,238,0.19); color:#eef3f7; } .ds-code-head { padding:8px 16px; border-bottom:1px solid rgba(200,222,238,0.1); font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:12px; color:#8a9cab; } .ds-code pre { margin:0; padding:16px; font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; font-size:13.5px; line-height:1.7; overflow-x:auto; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Solid plan-paper bar with a hairline, muted links and a small primary button.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">Quicx</strong><nav><a href=\"#\">Benchmarks</a><a href=\"#\">Architecture</a><a href=\"#\">Limits</a><a href=\"#\">Docs</a></nav><a class=\"ds-nav-cta\" href=\"#\">Get started</a></header>",
+      "css": ".ds-nav { display:flex; align-items:center; gap:32px; height:64px; padding:0 24px; background:#f2f5f7; border-bottom:1px solid rgba(12,34,51,0.11); font-family: var(--font-barlow, Barlow), ui-sans-serif, system-ui, sans-serif; } .ds-nav-logo { font-size:20px; font-weight:700; color:#0c2233; } .ds-nav nav { display:flex; gap:28px; } .ds-nav nav a { font-size:14px; color:#445d71; text-decoration:none; transition: color 200ms; } .ds-nav nav a:hover { color:#0c2233; } .ds-nav-cta { margin-left:auto; display:inline-flex; align-items:center; height:36px; padding:0 14px; border-radius:3px; background:#ff5700; color:#0c2233; font-weight:600; font-size:14px; text-decoration:none; } .ds-nav-cta:hover { background:#c23c00; } .ds-nav a:focus-visible { outline:2px solid #ff5700; outline-offset:3px; border-radius:4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stowage Plan",
+    "overview": "The 8 MiB budget is a ship of fixed capacity and the site is its stowage plan. Every slot is accounted for, tasks are stowed by size and value, and when the ship is full the lowest-value task that fits is evicted to the lane below the hull while level 15 stays aboard. The home page is a scroll-driven walk through that ship: one drawing of the daemon stays pinned while the chapters follow a task from submit to done. The page reads as a set of drawing sheets laid on cool plan paper: white sheets ruled in hull-navy hairlines, titled by a header strip, numbered like bays, and dimensioned with their measured figures.\n\nDensity is that of a datasheet, not a poster. Colour carries meaning (a value ramp) rather than decoration, and the one warm colour is rationed. Terminals, code and instruments sit in navy ink panels, the hull under the plan. Everything is flat, square-cornered and drawn with 1px lines; nothing glows, blurs or floats.",
+    "keyCharacteristics": [
+      "Plan-paper ground with white drawing sheets, framed and ruled by navy hairlines.",
+      "One colour system: the value ramp, steel to slate to deep blue to Quicx orange.",
+      "Barlow in sentence case for every voice; JetBrains Mono only for codes, bay numbers and measurements.",
+      "3px corners, shared-border ruled cells, header strips with mono meta.",
+      "Navy `.ink` scope for terminals, code, instruments and the closing band.",
+      "Motion ignites and settles; reduced motion shows the finished picture."
+    ],
+    "rules": [
+      {
+        "name": "The Value Ramp Rule",
+        "body": "Colour on a plan means value level. Steel, slate, deep blue and orange are cargo colours; do not reuse them as decorative accents or category colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Law",
+        "body": "Orange is spent only on: level-15 cargo, the primary action (one per view), the install copy control, the held \"Loading\" state, signal states such as \"0 B asked the OS\", the focus ring, the caret and text selection. Links are navy with a navy underline that turns orange on hover; headings are never orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Scope Rule",
+        "body": "A navy panel is made by adding the `ink` class, which flips every surface and text token to its on-navy value. Ink is for terminals, the install command, code blocks, the docs daemon diagram and the closing call-to-action band. Prose sections, tables and the plan itself stay on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase and no letter-spaced caps anywhere; the label voice is sentence case despite its class name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "JetBrains Mono appears only where the text is a code, a bay number or a measurement. Never for headings, labels or prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "No glass, no backdrop blur, no gradients, no glows. Bars on the paper (header, topbars) are solid plan paper with a hairline under them.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every surface on plan paper or a white sheet, framed and ruled with 1px navy hairlines.",
+      "**Do** give every sheet a header strip: a semibold title and mono meta naming its measurement conditions.",
+      "**Do** use the value ramp only to mean value level, with level 15 in Quicx orange.",
+      "**Do** put terminals, code, instruments and the closing band in the `.ink` scope, and nothing else.",
+      "**Do** keep corners at 3px (4px at most) and let cells share borders.",
+      "**Do** pair every drawing with its measured figure, drawn as ruled figure cells or inline bars.",
+      "**Do** start every animation from the finished picture in the markup, and show that picture under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use glass, backdrop blur, gradients or glows.",
+      "**Don't** spend orange on headings, links, decoration or more than one primary action per view.",
+      "**Don't** split a heading into two colours.",
+      "**Don't** place a kicker or eyebrow label above a heading.",
+      "**Don't** use the hero-metric template (big number, small label, repeated in a row of cards); figures belong in ruled cells, tables or inline bars.",
+      "**Don't** set text in uppercase or tracked caps, or use mono for anything but codes, bay numbers and measurements.",
+      "**Don't** add new shadows; the sheet lift is the only one on the page."
+    ]
+  }
+}

@@ -23,7 +23,7 @@ export function DocsPager({ groups }: { groups: DocsNavGroup[] }) {
       {prev ? (
         <Link
           href={`/docs/${prev.id}`}
-          className="group flex flex-col gap-1.5 rounded-[3px] border border-quicx-line px-5 py-4 transition-colors hover:border-quicx-line-strong hover:bg-white/[0.02]"
+          className="group flex flex-col gap-1.5 rounded-lg border border-quicx-line px-5 py-4 transition-colors hover:border-quicx-line-strong hover:bg-quicx-text/[0.02]"
         >
           <span className="flex items-center gap-1.5 text-[13px] text-quicx-dim">
             <ArrowLeft aria-hidden className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -37,7 +37,7 @@ export function DocsPager({ groups }: { groups: DocsNavGroup[] }) {
       {next && (
         <Link
           href={`/docs/${next.id}`}
-          className="group flex flex-col items-end gap-1.5 rounded-[3px] border border-quicx-line px-5 py-4 text-right transition-colors hover:border-quicx-line-strong hover:bg-white/[0.02]"
+          className="group flex flex-col items-end gap-1.5 rounded-lg border border-quicx-line px-5 py-4 text-right transition-colors hover:border-quicx-line-strong hover:bg-quicx-text/[0.02]"
         >
           <span className="flex items-center gap-1.5 text-[13px] text-quicx-dim">
             Next

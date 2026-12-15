@@ -30,11 +30,11 @@ export function LimitationsSection() {
             key={l.title}
             className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-quicx-line py-4"
           >
-            <X aria-hidden className="size-4 translate-y-[3px] text-quicx-orange" strokeWidth={2.25} />
+            <X aria-hidden className="size-4 translate-y-[3px] text-quicx-dim" strokeWidth={2} />
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-[16px] font-semibold text-quicx-text">{l.title}</span>
               {"status" in l && l.status && (
-                <span className="caps-label text-quicx-orange-bright">{l.status}</span>
+                <span className="caps-label text-quicx-text">{l.status}</span>
               )}
             </div>
             <p className="col-start-2 text-[15px] leading-[1.65] text-quicx-body">{l.body}</p>
@@ -51,7 +51,7 @@ export function LimitationsSection() {
         part of why the numbers on{" "}
         <Link
           href="/docs/benchmarks"
-          className="text-quicx-orange-bright underline decoration-quicx-orange/40 underline-offset-4"
+          className="text-quicx-text underline decoration-quicx-text/35 underline-offset-4 hover:decoration-quicx-orange"
         >
           Benchmarks
         </Link>{" "}

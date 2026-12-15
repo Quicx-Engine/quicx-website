@@ -3,20 +3,20 @@ import Link from "next/link";
 import { Container, ButtonLink } from "./primitives";
 
 const links = [
-  { label: "Benchmarks", href: "/#measured" },
-  { label: "Principles", href: "/#features" },
-  { label: "Architecture", href: "/#architecture" },
+  { label: "How it works", href: "/#budget" },
+  { label: "Try it", href: "/#try" },
   { label: "Limits", href: "/#limits" },
+  { label: "Benchmarks", href: "/docs/benchmarks" },
   { label: "Docs", href: "/docs/installation" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-quicx-line bg-quicx-bg/[0.92] supports-[backdrop-filter]:bg-quicx-bg/80 supports-[backdrop-filter]:backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-quicx-line bg-quicx-bg">
       <Container className="flex h-[var(--header-h)] items-center gap-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label="Quicx home">
           <Image
-            src="/quicx-logo.svg"
+            src="/quicx-logo-ink.svg"
             alt="Quicx"
             width={110}
             height={28}

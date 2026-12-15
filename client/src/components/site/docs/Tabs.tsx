@@ -82,7 +82,7 @@ export function Tabs({
         {bar && (
           <span
             aria-hidden
-            className="tab-indicator pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left bg-quicx-orange"
+            className="tab-indicator pointer-events-none absolute -bottom-px left-0 h-0.5 w-px origin-left bg-quicx-text"
             style={{ transform: `translateX(${bar.x}px) scaleX(${bar.w})` }}
           />
         )}

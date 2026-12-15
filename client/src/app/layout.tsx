@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { CURRENT_VERSION } from "@/lib/version";
 import { SITE_URL, baseOpenGraph } from "@/lib/seo";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Barlow, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { MotionGovernor } from "@/components/site/motion";
 import "./globals.css";
 
-// One family across three widths: the wdth axis carries the condensed display
-// voice, the reading text and the controls, so they share every proportion.
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Barlow, an engineering grotesk in the DIN tradition of plans and markings,
+// carries every voice: headlines, reading text and controls.
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -176,7 +176,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${barlow.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script

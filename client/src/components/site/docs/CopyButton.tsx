@@ -26,7 +26,7 @@ export default function CopyButton({ code }: { code: string }) {
     <button
       type="button"
       onClick={onCopy}
-      className="inline-flex h-7 items-center gap-1.5 rounded-[2px] px-2.5 font-control text-[11.5px] text-quicx-dim transition-colors hover:bg-white/[0.05] hover:text-quicx-text"
+      className="inline-flex h-7 items-center gap-1.5 rounded-[4px] px-2.5 font-control text-[11.5px] text-quicx-dim transition-colors hover:bg-quicx-text/[0.05] hover:text-quicx-text"
       aria-label={copied ? "Copied" : "Copy code"}
     >
       {copied ? (

@@ -10,11 +10,14 @@ export const INSTALL_COMMAND = "curl -fsSL https://quicx.dev/install.sh | sh";
 export function InstallCommand({
   tone = "default",
   emphasis = false,
+  compact = false,
   className,
 }: {
   tone?: "default" | "onOrange";
   /** The page's primary action: the copy control carries the accent. */
   emphasis?: boolean;
+  /** Icon-only copy control, so the whole command fits a narrow cell. */
+  compact?: boolean;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -41,43 +44,43 @@ export function InstallCommand({
   return (
     <div
       className={cn(
-        "flex w-full items-stretch overflow-hidden rounded-[3px] border font-mono text-[13.5px]",
+        "ink flex w-full items-center gap-2 overflow-hidden rounded-[3px] border py-1.5 pl-4 pr-1.5 font-mono text-[13px]",
         onOrange
           ? "border-quicx-on-orange bg-quicx-on-orange text-quicx-text"
-          : emphasis
-            ? "border-quicx-orange/70 bg-quicx-well text-quicx-text"
-            : "border-quicx-line-strong bg-quicx-well text-quicx-text",
+          : "border-transparent bg-quicx-bg text-quicx-text",
         className
       )}
     >
-      <code className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3.5 sm:items-center sm:whitespace-nowrap">
-        <span aria-hidden className="select-none text-quicx-orange">
+      {/* Never clipped: when the line does not fit, it breaks at a space, so the
+          URL stays whole and "| sh" moves to the next line. */}
+      <code className="flex min-w-0 flex-1 items-start gap-3 py-2 leading-[1.55]">
+        <span aria-hidden className="select-none text-quicx-dim">
           $
         </span>
-        <span className="min-w-0">{INSTALL_COMMAND}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">{INSTALL_COMMAND}</span>
       </code>
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? "Install command copied" : "Copy install command"}
+        title={compact ? "Copy install command" : undefined}
         className={cn(
-          "flex shrink-0 items-center justify-center gap-1.5 border-l px-3.5 font-control text-[12px] transition-colors",
+          "flex h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-[2px] font-control text-[13px] transition-colors",
+          compact ? "w-9" : "px-3",
           emphasis
-            ? "border-quicx-orange bg-quicx-orange px-4 text-quicx-on-orange hover:bg-quicx-orange-bright active:bg-quicx-orange-deep"
-            : onOrange
-              ? "border-white/10 text-quicx-muted hover:bg-white/[0.04] hover:text-quicx-text"
-              : "border-quicx-line-strong text-quicx-muted hover:bg-white/[0.04] hover:text-quicx-text"
+            ? "bg-quicx-orange text-quicx-on-orange hover:bg-quicx-orange-bright active:bg-quicx-orange-deep"
+            : "text-quicx-muted hover:bg-quicx-text/[0.06] hover:text-quicx-text"
         )}
       >
         {copied ? (
           <>
             <Check aria-hidden className={emphasis ? "copy-check size-3.5" : "copy-check size-3.5 text-quicx-orange-bright"} />
-            Copied
+            {!compact && "Copied"}
           </>
         ) : (
           <>
             <Copy aria-hidden className="size-3.5" />
-            Copy
+            {!compact && "Copy"}
           </>
         )}
       </button>

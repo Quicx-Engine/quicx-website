@@ -107,6 +107,18 @@ export const ADMISSION_RUN = [
   { config: "values, value", steadyDone: "100 %", steadyWait: "4.1 ms", steadyEvicted: "2,056", burstDone: "100 %" },
 ] as const;
 
+/**
+ * Several daemons on the Intel i3-2100 (Linux), each pinned to a core of its
+ * own, clients on the other two hardware threads, closed loop, median of 3
+ * runs (docs/report/results/several/linux-i3.md). 35,000 ÷ 18,200 = 1.92.
+ */
+export const SEVERAL_DAEMONS = {
+  machine: "Intel i3-2100",
+  one: "18,200",
+  two: "35,000",
+  ratio: "1.92×",
+} as const;
+
 /** Capacity predicted from the block arithmetic, then measured on the daemon. */
 export const CAPACITY_CHECK = [
   { budget: "8 MiB", payload: "100 B", predicted: "46,593", measured: "46,593" },

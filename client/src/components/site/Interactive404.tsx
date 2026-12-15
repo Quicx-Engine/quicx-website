@@ -47,7 +47,7 @@ export function Interactive404() {
     <Container className="py-20 lg:py-28">
       <div className="grid grid-cols-1 gap-x-12 gap-y-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <h1 className="display text-[clamp(3.5rem,9vw,7.5rem)] text-quicx-text">
+          <h1 className="display text-[clamp(2.5rem,5.5vw,4.25rem)] text-quicx-text">
             No such route.
           </h1>
           <p className="mt-6 max-w-[40ch] text-[18px] leading-[1.6] text-quicx-body">
@@ -57,7 +57,7 @@ export function Interactive404() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="h-[168px] overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well">
+          <div className="h-[168px] overflow-hidden ink rounded-[3px] border border-quicx-line-strong bg-quicx-well">
             <Panel title="zsh" className="h-full">
               <div className="px-4 py-3.5 font-mono text-[13px] leading-[1.7]">
                 <div className="break-all text-quicx-text">
@@ -85,7 +85,7 @@ export function Interactive404() {
             <li key={d.href} className={i > 0 ? "border-t border-quicx-line md:border-l md:border-t-0" : ""}>
               <Link
                 href={d.href}
-                className="group flex h-full items-start justify-between gap-4 py-6 transition-colors hover:bg-white/[0.02] md:px-6 md:first:pl-0"
+                className="group flex h-full items-start justify-between gap-4 py-6 transition-colors hover:bg-quicx-text/[0.02] md:px-6 md:first:pl-0"
               >
                 <span>
                   <span className="block text-[18px] font-semibold text-quicx-text">{d.label}</span>
@@ -93,7 +93,7 @@ export function Interactive404() {
                 </span>
                 <ArrowRight
                   aria-hidden
-                  className="mt-1 size-4 shrink-0 text-quicx-orange transition-transform group-hover:translate-x-0.5"
+                  className="mt-1 size-4 shrink-0 text-quicx-text transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
             </li>

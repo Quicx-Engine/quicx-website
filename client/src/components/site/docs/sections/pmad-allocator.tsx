@@ -46,7 +46,7 @@ export function PmadSection() {
         </p>
       </Prose>
 
-      <div className="relative overflow-hidden rounded-[3px] border border-quicx-line bg-white p-4 sm:p-6">
+      <div className="relative overflow-hidden rounded-lg border border-quicx-line bg-white p-4 sm:p-6">
         <Image
           src="/pmad-architecture.svg"
           alt="PMAD — Pool-based Memory Allocator architecture overview"

@@ -23,10 +23,10 @@ const nav: { title: string; items: { label: string; href: string; external?: boo
   {
     title: "Product",
     items: [
-      { label: "Benchmarks", href: "/#measured" },
-      { label: "Principles", href: "/#features" },
-      { label: "Architecture", href: "/#architecture" },
+      { label: "How it works", href: "/#budget" },
+      { label: "Try it", href: "/#try" },
       { label: "Limits", href: "/#limits" },
+      { label: "Benchmarks", href: "/docs/benchmarks" },
     ],
   },
   {
@@ -58,7 +58,7 @@ export function Footer() {
     <footer className="bg-quicx-bg">
       <Container className="grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-12 lg:py-20">
         <div className="col-span-2 md:col-span-5">
-          <Image src="/quicx-logo.svg" alt="Quicx" width={130} height={34} className="h-8 w-auto" />
+          <Image src="/quicx-logo-ink.svg" alt="Quicx" width={130} height={34} className="h-7 w-auto" />
           <p className="mt-5 max-w-[36ch] text-[15px] leading-[1.6] text-quicx-muted">
             A task queue with a fixed memory budget that keeps the valuable work when it is full,
             built around an adaptive page allocator and QXP, its own binary protocol.
@@ -88,7 +88,7 @@ export function Footer() {
             aria-label={col.title}
             className={col.title === "Releases" ? "col-span-2 md:col-span-3" : "md:col-span-2"}
           >
-            <h3 className="caps-label text-quicx-dim">{col.title}</h3>
+            <h3 className="caps-label text-quicx-text">{col.title}</h3>
             <ul className="mt-4 space-y-3">
               {col.items.map((it) => (
                 <li key={it.label}>
@@ -97,14 +97,14 @@ export function Footer() {
                       href={it.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[14.5px] text-quicx-body transition-colors hover:text-quicx-text"
+                      className="text-[14.5px] text-quicx-muted transition-colors hover:text-quicx-text"
                     >
                       {it.label}
                     </a>
                   ) : (
                     <Link
                       href={it.href}
-                      className="text-[14.5px] text-quicx-body transition-colors hover:text-quicx-text"
+                      className="text-[14.5px] text-quicx-muted transition-colors hover:text-quicx-text"
                     >
                       {it.label}
                     </Link>
@@ -143,7 +143,7 @@ function FooterIconLink({
       aria-label={label}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex size-9 items-center justify-center rounded-[3px] border border-quicx-line-strong text-quicx-muted transition-colors hover:border-quicx-text/40 hover:text-quicx-text"
+      className="inline-flex size-9 items-center justify-center rounded-lg border border-quicx-line-strong text-quicx-muted transition-colors hover:border-quicx-text/40 hover:text-quicx-text"
     >
       {children}
     </a>

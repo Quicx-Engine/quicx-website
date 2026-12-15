@@ -26,14 +26,17 @@ function Step({
   children: React.ReactNode;
 }) {
   return (
-    <li className="grid grid-cols-1 gap-4 border-t border-quicx-line pt-8 first:border-t-0 first:pt-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-6">
-      <span aria-hidden className="display text-[44px] leading-none text-quicx-orange">
-        {index}
+    <li className="grid grid-cols-1 gap-4 border-t border-quicx-line pt-8 first:border-t-0 first:pt-0 md:grid-cols-[2.75rem_minmax(0,1fr)] md:gap-5">
+      <span
+        aria-hidden
+        className="flex size-8 items-center justify-center rounded-[3px] border border-quicx-line-strong bg-quicx-bg-2 font-mono text-[13px] text-quicx-text"
+      >
+        {Number(index)}
       </span>
       <div className="min-w-0 space-y-5">
         <h3
           id={id}
-          className="scroll-mt-24 text-[22px] font-semibold leading-tight tracking-[-0.01em] text-quicx-text"
+          className="scroll-mt-24 text-[22px] font-semibold leading-tight tracking-[-0.015em] text-quicx-text md:pt-0.5"
         >
           <span className="sr-only">Step {index}: </span>
           {title}

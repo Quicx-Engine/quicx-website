@@ -20,7 +20,7 @@ function FrameDiagram() {
 
   return (
     <div className="overflow-x-auto">
-      <div className="min-w-[420px] overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well">
+      <div className="min-w-[420px] overflow-hidden ink rounded-[3px] border border-quicx-line-strong bg-quicx-well">
         <div
           className="flex"
           role="img"
@@ -42,7 +42,7 @@ function FrameDiagram() {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-quicx-line bg-white/[0.02] px-4 py-2.5 font-mono text-[11px] text-quicx-dim">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-quicx-line bg-quicx-text/[0.02] px-4 py-2.5 font-mono text-[11px] text-quicx-dim">
           <span>
             total header = <span className="text-quicx-muted">6 bytes fixed</span>
           </span>
@@ -58,8 +58,8 @@ function FrameDiagram() {
 function FlowDiagram() {
   return (
     <div className="overflow-x-auto">
-      <div className="min-w-[600px] overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well">
-        <div className="flex items-center justify-between border-b border-quicx-line bg-white/[0.02] px-4 py-2.5">
+      <div className="min-w-[600px] overflow-hidden ink rounded-[3px] border border-quicx-line-strong bg-quicx-well">
+        <div className="flex items-center justify-between border-b border-quicx-line bg-quicx-text/[0.02] px-4 py-2.5">
           <span className="font-mono text-[11px] tracking-wide text-quicx-dim">
             one task, start to finish
           </span>
@@ -132,11 +132,11 @@ function Payload({
         <span className="font-mono text-[16px] font-medium text-quicx-text">{name}</span>
         <span className="text-[14px] text-quicx-dim">{direction}</span>
       </div>
-      <pre className="mt-4 overflow-x-auto rounded-[3px] border border-quicx-line-strong bg-quicx-well px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-quicx-text">
+      <pre className="mt-4 overflow-x-auto ink rounded-[3px] border border-quicx-line-strong bg-quicx-well px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-quicx-text">
         <code>{layout}</code>
       </pre>
       {example && (
-        <pre className="mt-2 overflow-x-auto rounded-[3px] border border-dashed border-quicx-line-strong px-4 py-3 font-mono text-[12.5px] leading-[1.7] text-quicx-muted">
+        <pre className="mt-2 overflow-x-auto rounded-lg border border-dashed border-quicx-line-strong px-4 py-3 font-mono text-[12.5px] leading-[1.7] text-quicx-muted">
           <code>{example}</code>
         </pre>
       )}

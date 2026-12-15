@@ -24,7 +24,7 @@ function CliCommand({
     <div className="border-t border-quicx-line pt-7 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
         <code className="flex items-center gap-2.5 font-mono text-[16px] text-quicx-text">
-          <TerminalIcon aria-hidden className="size-4 shrink-0 translate-y-px text-quicx-orange" />
+          <TerminalIcon aria-hidden className="size-4 shrink-0 translate-y-px text-quicx-dim" />
           {cmd}
         </code>
         <span className="text-[14px] text-quicx-dim">{title}</span>

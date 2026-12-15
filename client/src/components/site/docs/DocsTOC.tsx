@@ -8,7 +8,7 @@ export type TocEntry = { id: string; label: string };
 export function DocsTOC({ entries }: { entries: TocEntry[] }) {
   const [activeId, setActiveId] = useState("");
   const listRef = useRef<HTMLUListElement>(null);
-  // One orange marker that travels down the rail with the reader.
+  // One navy marker that travels down the rail with the reader.
   const [marker, setMarker] = useState<{ y: number; h: number } | null>(null);
 
   useLayoutEffect(() => {
@@ -45,12 +45,12 @@ export function DocsTOC({ entries }: { entries: TocEntry[] }) {
 
   return (
     <nav aria-label="On this page" className="sticky top-[calc(3.5rem+2.5rem)] max-h-[calc(100vh-8rem)] overflow-y-auto">
-      <h2 className="mb-3 caps-label text-quicx-dim">On this page</h2>
+      <h2 className="mb-3 caps-label text-quicx-text">On this page</h2>
       <ul ref={listRef} className="relative border-l border-quicx-line">
         {marker && (
           <span
             aria-hidden
-            className="toc-marker pointer-events-none absolute -left-px top-0 h-px w-px origin-top bg-quicx-orange"
+            className="toc-marker pointer-events-none absolute -left-px top-0 h-px w-px origin-top bg-quicx-text"
             style={{ transform: `translateY(${marker.y}px) scaleY(${marker.h})` }}
           />
         )}

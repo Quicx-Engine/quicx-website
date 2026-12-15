@@ -137,7 +137,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === query.toLowerCase() ? (
-          <span key={i} className="rounded-[2px] bg-quicx-orange/25 px-0.5 text-quicx-text">
+          <span key={i} className="rounded-[4px] bg-quicx-orange/25 px-0.5 text-quicx-text">
             {part}
           </span>
         ) : (
@@ -254,11 +254,11 @@ export function DocsSearch({
       <button
         onClick={() => setOpen(true)}
         type="button"
-        className="flex h-9 w-full items-center gap-2 rounded-[3px] border border-quicx-line-strong bg-quicx-well px-3 text-[14px] text-quicx-dim transition-colors hover:border-quicx-text/30 hover:text-quicx-body"
+        className="flex h-9 w-full items-center gap-2 rounded-[3px] border border-quicx-line-strong bg-quicx-bg-2 px-3 text-[14px] text-quicx-dim transition-colors hover:border-quicx-text/30 hover:text-quicx-body"
       >
         <Search className="size-4 opacity-70" />
         <span className="flex-1 truncate text-left">Search docs</span>
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded-[2px] border border-quicx-line-strong px-1.5 font-mono text-[11px] text-quicx-dim sm:inline-flex">
+        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded-[4px] border border-quicx-line-strong px-1.5 font-mono text-[11px] text-quicx-dim sm:inline-flex">
           {os === "mac" ? (
             <><span className="text-xs">⌘</span>K</>
           ) : (
@@ -276,7 +276,7 @@ export function DocsSearch({
         */}
         <DialogContent
           showCloseButton={false}
-          className="top-[72px] flex max-h-[calc(100dvh-96px)] max-w-full translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-x-0 border-quicx-line-strong bg-quicx-well p-0 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] sm:max-w-2xl sm:rounded-[4px] sm:border-x"
+          className="top-[72px] flex max-h-[calc(100dvh-96px)] max-w-full translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-x-0 border-quicx-line-strong bg-quicx-bg-2 p-0 shadow-[0_24px_60px_-12px_rgba(12,34,51,0.35)] sm:max-w-2xl sm:rounded-xl sm:border-x"
         >
           <DialogTitle className="sr-only">Search Documentation</DialogTitle>
 
@@ -292,7 +292,7 @@ export function DocsSearch({
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
             />
-            <kbd className="hidden h-6 select-none items-center rounded-[2px] border border-quicx-line-strong px-2 font-mono text-[11px] text-quicx-dim sm:inline-flex">
+            <kbd className="hidden h-6 select-none items-center rounded-[4px] border border-quicx-line-strong px-2 font-mono text-[11px] text-quicx-dim sm:inline-flex">
               ESC
             </kbd>
           </div>
@@ -324,8 +324,8 @@ export function DocsSearch({
                       onMouseEnter={() => setSelectedIndex(index)}
                       onClick={() => onSelect(item.id)}
                       className={cn(
-                        "group flex cursor-pointer items-center gap-3 rounded-[3px] px-3 py-2.5 transition-colors sm:gap-4 sm:px-4 sm:py-3",
-                        isActive ? "bg-quicx-bg-3" : "hover:bg-white/[0.03]"
+                        "group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition-colors sm:gap-4 sm:px-4 sm:py-3",
+                        isActive ? "bg-quicx-bg-3" : "hover:bg-quicx-text/[0.03]"
                       )}
                     >
                       <FileText className="size-4 shrink-0 text-quicx-dim sm:size-5" />

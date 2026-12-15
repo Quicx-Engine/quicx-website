@@ -4,40 +4,51 @@
 @custom-variant dark (&:is(.dark *));
 
 /* -----------------------------------------------------------------------------
- * Quicx design tokens
+ * Quicx design tokens: the stowage plan
  *
- * One teal-ink ground, one darker well for instruments and code, hairline
- * rules, and Quicx orange as the single accent. Secondary text is tinted from
- * the ground's hue rather than a neutral grey.
+ * The page is a plan sheet: cool plan-paper ground, white sheets, hull-navy
+ * ink and hairlines. Colour is a value ramp, never decoration: steel for low
+ * value, slate for standard, deep blue for high, Quicx orange for level 15
+ * and for the one primary action on a screen. Terminals, code and
+ * instruments are navy ink panels: give them the `ink` class and every token
+ * below flips to its on-navy value inside them.
  * ---------------------------------------------------------------------------*/
 :root {
   /* Brand */
   --quicx-orange: #ff5700;
-  --quicx-orange-bright: #ff7a33;
+  /* Orange as text or a link on the light plan (meets 4.5:1 on white) */
+  --quicx-orange-bright: #c23c00;
   --quicx-orange-deep: #c94401;
   /* Text set on an orange field */
-  --quicx-on-orange: #0a171d;
+  --quicx-on-orange: #0c2233;
+
+  /* Value ramp (cargo colours) */
+  --value-low: #aebbc5;
+  --value-std: #56789a;
+  --value-high: #173c5e;
+  --value-top: #ff5700;
+  --signal-refused: #c8321e;
 
   /* Surface */
-  --quicx-bg: #0a171d;
-  --quicx-bg-2: #0e1e25;
-  --quicx-bg-3: #132730;
-  --quicx-well: #061015;
-  --quicx-line: rgba(190, 222, 236, 0.085);
-  --quicx-line-strong: rgba(190, 222, 236, 0.16);
+  --quicx-bg: #f2f5f7;
+  --quicx-bg-2: #ffffff;
+  --quicx-bg-3: #e6ecf0;
+  --quicx-well: #0c2233;
+  --quicx-line: rgba(12, 34, 51, 0.11);
+  --quicx-line-strong: rgba(12, 34, 51, 0.24);
 
   /* Text */
-  --quicx-text: #edf2f5;
-  --quicx-body: #c3ced5;
-  --quicx-muted: #a1b0b9;
-  --quicx-dim: #7f909a;
+  --quicx-text: #0c2233;
+  --quicx-body: #263f53;
+  --quicx-muted: #445d71;
+  --quicx-dim: #56697a;
 
   /* shadcn base */
   --background: var(--quicx-bg);
   --foreground: var(--quicx-text);
   --card: var(--quicx-bg-2);
   --card-foreground: var(--quicx-text);
-  --popover: var(--quicx-well);
+  --popover: var(--quicx-bg-2);
   --popover-foreground: var(--quicx-text);
   --primary: var(--quicx-orange);
   --primary-foreground: var(--quicx-on-orange);
@@ -47,19 +58,39 @@
   --muted-foreground: var(--quicx-muted);
   --accent: var(--quicx-bg-3);
   --accent-foreground: var(--quicx-text);
-  --destructive: #f26b5b;
+  --destructive: #c8321e;
   --border: var(--quicx-line);
   --input: var(--quicx-line-strong);
-  --ring: rgba(255, 87, 0, 0.55);
+  --ring: rgba(255, 87, 0, 0.6);
 
-  --radius: 0.25rem;
+  --radius: 3px;
 
-  /* Layout */
+  /* Layout: one square unit; spacing and the plan's slots snap to it. */
+  --unit: 8px;
   --header-h: 4rem;
 
   /* Motion: one family. Expo-out for arrivals, a symmetric curve for travel. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-travel: cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* Navy ink panels: terminals, code, instruments, the closing band. */
+.ink {
+  --quicx-orange-bright: #ff7a33;
+  --quicx-on-orange: #0c2233;
+  --quicx-bg: #0c2233;
+  --quicx-bg-2: #10293e;
+  --quicx-bg-3: #173550;
+  --quicx-well: #0a1d2c;
+  --quicx-line: rgba(200, 222, 238, 0.1);
+  --quicx-line-strong: rgba(200, 222, 238, 0.19);
+  --quicx-text: #eef3f7;
+  --quicx-body: #c9d5de;
+  --quicx-muted: #a6b6c3;
+  --quicx-dim: #8a9cab;
+  --border: var(--quicx-line);
+  color-scheme: dark;
+  color: var(--quicx-text);
 }
 
 @theme inline {
@@ -97,13 +128,14 @@
   --color-quicx-muted: var(--quicx-muted);
   --color-quicx-dim: var(--quicx-dim);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: calc(var(--radius) - 1px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 2px);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
 }
 
 /* Base element rules live in the base layer so Tailwind utilities can
@@ -115,14 +147,14 @@
 
   html {
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html,
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -133,14 +165,14 @@
    * Browser surfaces
    * ---------------------------------------------------------------------------*/
   ::selection {
-    background: rgba(255, 87, 0, 0.38);
-    color: #fff;
+    background: rgba(255, 87, 0, 0.28);
+    color: var(--quicx-text);
   }
 
   :focus-visible {
     outline: 2px solid var(--quicx-orange);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   input,
@@ -168,7 +200,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(190, 222, 236, 0.18) transparent;
+    scrollbar-color: rgba(12, 34, 51, 0.22) transparent;
   }
 
   ::-webkit-scrollbar {
@@ -181,59 +213,61 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(190, 222, 236, 0.16);
+    background: rgba(12, 34, 51, 0.2);
     border: 3px solid transparent;
-    border-radius: 999px;
+    border-radius: 3px;
     background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(190, 222, 236, 0.28);
+    background-color: rgba(12, 34, 51, 0.34);
   }
 }
 
 /* -----------------------------------------------------------------------------
- * Type voices
+ * Type voices: Barlow, the engineering grotesk, in sentence case throughout.
  *
- * display  — Archivo at its narrowest width, black, uppercase. The headline voice.
- * label    — Archivo semi-condensed, semibold, small caps-style tracking. Used for
- *            table heads, legends and controls; never stacked above a heading.
+ * display  — semibold, set tight. Headlines.
+ * label    — medium, reading size. Table heads, legends, small headings;
+ *            never stacked above a heading.
+ * control  — buttons and links that act.
+ * Mono (JetBrains) is for codes, bay numbers and measurements only.
  * ---------------------------------------------------------------------------*/
 @layer components {
-  .display,
-  .hero-display {
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-    font-stretch: 62%;
-    font-weight: 860;
-    line-height: 0.86;
-    letter-spacing: -0.006em;
-    word-spacing: 0.07em;
-    text-transform: uppercase;
+  .display {
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
   .font-label {
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-    font-stretch: 78%;
-    font-weight: 620;
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
   }
 
   .caps-label {
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-    font-stretch: 78%;
-    font-weight: 620;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.005em;
   }
 
   .font-control {
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-    font-stretch: 82%;
-    font-weight: 640;
-    letter-spacing: 0.035em;
-    text-transform: uppercase;
+    font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+
+  /* The plan sheet's square-unit grid, for the hero sheet only. */
+  .plan-grid {
+    background-color: var(--quicx-bg-2);
+    background-image:
+      linear-gradient(to right, rgba(12, 34, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(12, 34, 51, 0.045) 1px, transparent 1px);
+    background-size: var(--unit) var(--unit);
   }
 }
 
@@ -293,19 +327,6 @@
 }
 
 /* Live status dot */
-@keyframes live-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.live-dot {
-  animation: live-dot 1.8s ease-in-out infinite;
-}
 
 /* -----------------------------------------------------------------------------
  * Motion
@@ -316,37 +337,8 @@
  * ---------------------------------------------------------------------------*/
 
 /* Hero: each display line rises out of its own mask. */
-@keyframes line-rise {
-  from {
-    transform: translateY(104%);
-  }
-}
-
-.line-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.06em;
-  margin-block: -0.06em;
-}
-
-.line-mask > span {
-  display: block;
-  animation: line-rise 1.05s var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
 
 /* The same rise, held until the line is scrolled to (the closing headline). */
-.line-mask.rise-on-reveal > span {
-  animation: none;
-}
-
-[data-reveal="armed"] .rise-on-reveal > span {
-  transform: translateY(104%);
-}
-
-[data-reveal="run"] .rise-on-reveal > span {
-  animation: line-rise 1.05s var(--ease-out) both;
-}
 
 /* Architecture flow (phones, docs): the daemon's pipeline lit stage by stage. */
 @keyframes flow-dot {
@@ -435,128 +427,19 @@
   animation-delay: var(--d, 0ms);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-[data-reveal="armed"] .reveal-fade {
-  opacity: 0;
-}
-
-[data-reveal="run"] .reveal-fade {
-  animation: fade-in 0.6s var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-
 /* Benchmarks: one task's five messages, lit in order. */
-@keyframes lifecycle-step {
-  0%,
-  16% {
-    color: var(--quicx-orange-bright);
-  }
-  24%,
-  100% {
-    color: var(--quicx-body);
-  }
-}
-
-@keyframes lifecycle-arrow {
-  0%,
-  16% {
-    opacity: 1;
-  }
-  24%,
-  100% {
-    opacity: 0.35;
-  }
-}
-
-[data-reveal="run"] .lifecycle-step {
-  animation: lifecycle-step 5s linear infinite;
-  animation-delay: calc(var(--i) * 1s);
-}
-
-[data-reveal="run"] .lifecycle-arrow {
-  animation: lifecycle-arrow 5s linear infinite;
-  animation-delay: calc(var(--i) * 1s + 0.5s);
-}
 
 /* Footprint stage: the measured line is uncovered left to right, and each
    sample pops in as the sweep reaches it. The sweep's ease is symmetric, so
    the middle sample is reached at exactly half the duration. */
-@keyframes footprint-sweep {
-  from {
-    clip-path: inset(-10% 100% -10% -2%);
-  }
-  to {
-    clip-path: inset(-10% 0% -10% -2%);
-  }
-}
-
-@keyframes point-in {
-  from {
-    opacity: 0;
-    scale: 0;
-  }
-}
-
-[data-reveal="armed"] .footprint-sweep {
-  clip-path: inset(-10% 100% -10% -2%);
-}
-
-[data-reveal="run"] .footprint-sweep {
-  animation: footprint-sweep var(--dur, 2600ms) cubic-bezier(0.65, 0, 0.35, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-
-[data-reveal="armed"] .footprint-point {
-  opacity: 0;
-  scale: 0;
-}
-
-[data-reveal="run"] .footprint-point {
-  animation: point-in 320ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
 
 /* Configuration stage: the arriving size's pages fill the fixed pool from the
    left and drain from the left as well, oldest first, like the FIFO they hold.
    clip-path only: nothing is laid out, the block texture never stretches. */
-.config-fill {
-  clip-path: inset(0 100% 0 0);
-}
-
-.config-fill[data-step="fill"] {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path var(--fill-ms, 1100ms) var(--ease-out);
-}
-
-.config-fill[data-step="drain"] {
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path var(--drain-ms, 420ms) cubic-bezier(0.5, 0, 0.75, 0);
-}
 
 /* Principles tour (wide screens): the selected entry's rule fills over the
    time it holds the stage; when it is full, the next principle takes over.
    Paused, it simply holds where it is. */
-@keyframes tour-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.tour-fill {
-  animation: tour-fill var(--dwell, 9000ms) linear both;
-}
-
-[data-tour="paused"] .tour-fill {
-  animation-play-state: paused;
-}
 
 /* Docs navigation (React <ViewTransition>): the old article leaves quickly, the
    new one settles in a beat later. Opacity and a 6px rise only, no slide: the
@@ -612,159 +495,14 @@
 
 /* Stage swap in the principles index: the incoming visual is scanned in from
    the top behind a single orange line, like an instrument redrawing. */
-@keyframes stage-scan {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes stage-scanline {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-.stage-in {
-  animation: stage-scan 640ms var(--ease-out) both;
-}
 
 /* A full-height layer that moves by transform, carrying the 1px line on its
    top edge, so the scan never lays anything out. */
-.stage-scanline {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  animation: stage-scanline 640ms var(--ease-out) both;
-}
-
-.stage-scanline::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: var(--quicx-orange);
-}
-
-.stage-notes {
-  animation: enter-up 520ms var(--ease-out) 120ms both;
-}
 
 /* Protocol trace: a message's wire draws from sender to receiver while a lit
    packet runs ahead of it; the frame's bytes flip and type in. */
-@keyframes wire-lr {
-  from {
-    clip-path: inset(-6px 100% -6px 0);
-  }
-  to {
-    clip-path: inset(-6px 0 -6px 0);
-  }
-}
-
-@keyframes wire-rl {
-  from {
-    clip-path: inset(-6px 0 -6px 100%);
-  }
-  to {
-    clip-path: inset(-6px 0 -6px 0);
-  }
-}
-
-.wire-lr {
-  animation: wire-lr 560ms var(--ease-out) both;
-}
-
-.wire-rl {
-  animation: wire-rl 560ms var(--ease-out) both;
-}
-
-@keyframes pkt-lr {
-  0% {
-    left: 0;
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    left: calc(100% - 0.625rem);
-    opacity: 0;
-  }
-}
-
-@keyframes pkt-rl {
-  0% {
-    left: calc(100% - 0.625rem);
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    left: 0;
-    opacity: 0;
-  }
-}
-
-.pkt-lr {
-  animation: pkt-lr 560ms var(--ease-out) both;
-}
-
-.pkt-rl {
-  animation: pkt-rl 560ms var(--ease-out) both;
-}
-
-@keyframes byte-in {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-}
-
-.byte-in {
-  display: inline-block;
-  animation: byte-in 280ms var(--ease-out) both;
-}
-
-@keyframes flip-in {
-  from {
-    opacity: 0;
-    transform: rotateX(-90deg);
-  }
-}
-
-.flip-in {
-  display: inline-block;
-  animation: flip-in 380ms var(--ease-out) both;
-}
 
 /* Terminal output prints hot and cools to its own colour. */
-@keyframes line-print {
-  0% {
-    opacity: 0;
-    color: var(--quicx-orange-bright);
-  }
-  35% {
-    opacity: 1;
-    color: var(--quicx-orange-bright);
-  }
-}
-
-.line-print {
-  animation: line-print 700ms var(--ease-out) both;
-}
 
 /* Self-drawing strokes (check marks, sequence arrows). */
 @keyframes draw {
@@ -881,42 +619,6 @@
   animation-play-state: paused;
 }
 
-/* -----------------------------------------------------------------------------
- * PMAD pool: the visitor's flood
- *
- * The frame turns orange when the pool is exhausted (data-full) and goes back
- * once the workers drain it; the rejected count takes the error hue only
- * while it is non-zero. A touch that starts on the pool may still scroll the
- * page; the flood button owns its touches outright.
- * ---------------------------------------------------------------------------*/
-.pool {
-  transition: border-color 600ms var(--ease-out);
-}
-
-.pool[data-full] {
-  border-color: rgba(255, 87, 0, 0.7);
-  transition-duration: 160ms;
-}
-
-.pool-rejected[data-on] {
-  color: var(--destructive);
-}
-
-.pool-canvas {
-  touch-action: pan-y;
-  -webkit-touch-callout: none;
-}
-
-.pool-flood {
-  touch-action: none;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-}
-
-.pool-flood > span:last-child {
-  transition: transform 140ms linear;
-}
-
 /* Decorative loops stop while off screen (MotionGovernor sets data-paused). */
 [data-loop][data-paused],
 [data-loop][data-paused] * {
@@ -924,7 +626,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .config-fill,
   .tab-indicator,
   .toc-marker {
     transition: none !important;
@@ -934,32 +635,14 @@
   .path-flow,
   .node-pulse,
   .caret-blink,
-  .live-dot,
-  .stage-in,
-  .stage-notes,
-  .line-mask > span,
-  [data-reveal] .rise-on-reveal > span,
   .flow-dot,
   .enter,
   .draw,
-  .line-print,
-  .wire-lr,
-  .wire-rl,
-  .byte-in,
-  .flip-in,
   .odo-run .num-glyph,
   [data-reveal] .num-glyph,
-  [data-reveal] .grow-x,
-  [data-reveal] .reveal-fade,
-  [data-reveal] .footprint-sweep,
-  [data-reveal] .footprint-point,
-  [data-reveal] .lifecycle-step,
-  [data-reveal] .lifecycle-arrow {
+  [data-reveal] .grow-x {
     animation: none !important;
   }
-  .stage-scanline,
-  .pkt-lr,
-  .pkt-rl,
   .packet-head,
   .packet-tail,
   .node-hit,
@@ -981,7 +664,3 @@
 }
 
 /* Terminal: fade the right edge while wide output runs past it. */
-.terminal-scroll[data-more] {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
-}

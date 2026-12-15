@@ -29,11 +29,11 @@ function Release({
         <span
           className={
             status === "Current"
-              ? "mt-1 inline-flex w-fit items-center gap-1.5 caps-label text-quicx-orange-bright"
+              ? "mt-1 inline-flex w-fit items-center gap-1.5 caps-label text-quicx-text"
               : "mt-1 inline-flex w-fit caps-label text-quicx-dim"
           }
         >
-          {status === "Current" && <span aria-hidden className="size-1.5 rounded-full bg-quicx-orange" />}
+          {status === "Current" && <span aria-hidden className="size-1.5 bg-quicx-text" />}
           {status}
         </span>
       </div>
@@ -49,7 +49,7 @@ function Release({
                 {breaking ? (
                   <TriangleAlert aria-label="Breaking change" className="size-4 text-[#f0c66b]" />
                 ) : (
-                  <span aria-hidden className="size-1.5 bg-quicx-orange/80" />
+                  <span aria-hidden className="size-1.5 rounded-full bg-quicx-dim" />
                 )}
               </span>
               <span>{text}</span>

@@ -32,8 +32,8 @@ function Group({
     <section
       className={
         accent
-          ? "rounded-[3px] border border-quicx-orange/60 bg-quicx-orange/[0.04] px-4 py-4"
-          : "rounded-[3px] border border-dashed border-quicx-line-strong px-4 py-4"
+          ? "rounded-lg border border-quicx-orange/60 bg-quicx-orange/[0.04] px-4 py-4"
+          : "rounded-lg border border-dashed border-quicx-line-strong px-4 py-4"
       }
     >
       <h3 className={`caps-label ${accent ? "text-quicx-orange-bright" : "text-quicx-muted"}`}>
@@ -50,7 +50,7 @@ function Chips({ items }: { items: string[] }) {
       {items.map((i) => (
         <li
           key={i}
-          className="rounded-[3px] border border-quicx-line-strong bg-quicx-bg-2 px-3 py-2 text-[14px] text-quicx-text"
+          className="rounded-lg border border-quicx-line-strong bg-quicx-bg-2 px-3 py-2 text-[14px] text-quicx-text"
         >
           {i}
         </li>
@@ -77,7 +77,7 @@ export function ArchitectureFlow() {
         <ol className="space-y-1.5">
           {pipeline.map((step, i) => (
             <li key={step}>
-              <div className="flex items-center gap-3 rounded-[3px] border border-quicx-line-strong bg-quicx-bg-2 px-3 py-2 text-[14px] text-quicx-text">
+              <div className="flex items-center gap-3 rounded-lg border border-quicx-line-strong bg-quicx-bg-2 px-3 py-2 text-[14px] text-quicx-text">
                 <span
                   aria-hidden
                   data-loop className="flow-dot size-1.5 shrink-0 bg-quicx-orange"

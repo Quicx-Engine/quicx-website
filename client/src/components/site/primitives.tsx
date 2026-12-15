@@ -17,52 +17,36 @@ export function Container({
 }
 
 /**
- * The landing page's section opener: a condensed display statement, finished
- * by a sentence in the reading face, with the section's argument set beside it.
+ * The landing page's section opener: one sentence-case heading whose second
+ * clause steps back in tone, with the section's argument set beside it.
  */
 export function SectionHead({
   id,
   title,
   continuation,
   children,
-  tone = "default",
 }: {
   id?: string;
   title: string;
   continuation?: string;
   children?: React.ReactNode;
-  tone?: "default" | "onOrange";
 }) {
-  const onOrange = tone === "onOrange";
   return (
-    <div className="grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-      <h2 id={id} className="lg:col-span-7">
-        <span
-          className={cn(
-            "display block text-[clamp(2.75rem,6.4vw,5.5rem)]",
-            onOrange ? "text-quicx-on-orange" : "text-quicx-text"
-          )}
-        >
-          {title}
-        </span>
+    <div className="grid grid-cols-1 gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <h2
+        id={id}
+        className="display max-w-[22ch] text-[clamp(2rem,3.7vw,3.125rem)] text-quicx-text lg:col-span-7"
+      >
+        {title}
         {continuation && (
-          <span
-            className={cn(
-              "mt-4 block text-balance text-[clamp(1.375rem,2.3vw,1.875rem)] font-medium leading-[1.2] tracking-[-0.01em]",
-              onOrange ? "text-quicx-on-orange/75" : "text-quicx-muted"
-            )}
-          >
+          <>
+            {" "}
             {continuation}
-          </span>
+          </>
         )}
       </h2>
       {children && (
-        <div
-          className={cn(
-            "max-w-[46ch] text-[16px] leading-[1.65] lg:col-span-5 lg:justify-self-end lg:pb-1.5",
-            onOrange ? "text-quicx-on-orange/80" : "text-quicx-muted"
-          )}
-        >
+        <div className="max-w-[44ch] text-[18px] leading-[1.55] text-quicx-muted lg:col-span-5 lg:justify-self-end lg:pb-1">
           {children}
         </div>
       )}
@@ -76,8 +60,8 @@ const buttonVariants: Record<ButtonVariant, string> = {
   primary:
     "bg-quicx-orange text-quicx-on-orange hover:bg-quicx-orange-bright active:bg-quicx-orange-deep",
   secondary:
-    "border border-quicx-line-strong text-quicx-text hover:border-quicx-text/45 hover:bg-white/[0.03]",
-  ink: "bg-quicx-on-orange text-quicx-text hover:bg-[#13262f]",
+    "border border-quicx-line-strong bg-quicx-bg-2 text-quicx-text hover:border-quicx-text/40 hover:bg-quicx-bg-3",
+  ink: "bg-quicx-well text-white hover:bg-[#173c5e]",
   inkOutline:
     "border border-quicx-on-orange/35 text-quicx-on-orange hover:border-quicx-on-orange hover:bg-quicx-on-orange/[0.06]",
 };
@@ -99,7 +83,7 @@ export function ButtonLink({
 }) {
   const classes = cn(
     "group inline-flex shrink-0 items-center justify-center gap-2 rounded-[3px] font-control transition-colors duration-200",
-    size === "sm" ? "h-9 px-3.5 text-[12.5px]" : "h-12 px-5 text-[14px]",
+    size === "sm" ? "h-9 px-3.5 text-[14px]" : "h-11 px-5 text-[15px]",
     buttonVariants[variant],
     className
   );
@@ -122,7 +106,7 @@ export function ArrowGlyph({ className }: { className?: string }) {
     <ArrowRight
       aria-hidden
       className={cn(
-        "size-4 transition-transform duration-200 group-hover:translate-x-0.5",
+        "size-[15px] transition-transform duration-200 group-hover:translate-x-0.5",
         className
       )}
     />
@@ -142,7 +126,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-control text-[13.5px] text-quicx-orange-bright transition-colors hover:text-quicx-text",
+        "group inline-flex items-center gap-1.5 font-control text-[15px] text-quicx-text underline decoration-quicx-text/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-quicx-orange",
         className
       )}
     >

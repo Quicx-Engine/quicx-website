@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArchitectureDiagram } from "@/components/site/Architecture";
+import { ArchitectureDiagram } from "@/components/site/ArchitectureDiagram";
 import {
   SectionHeaderFor,
   Prose,
@@ -13,7 +13,7 @@ export function ArchitectureSection() {
     <section className="space-y-8">
       <SectionHeaderFor slug="architecture" />
 
-      <figure className="overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well">
+      <figure className="overflow-hidden ink rounded-[3px] border border-quicx-line-strong bg-quicx-well">
         <div className="px-4 py-5 sm:px-6">
           <ArchitectureDiagram variant="flow" />
         </div>

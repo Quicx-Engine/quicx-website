@@ -127,7 +127,7 @@ function ArchitectureSvg() {
           <ClusterLabel
             x={100}
             y={92}
-            text="APOOL ALLOCATOR"
+            text="apool allocator"
             color={MUTED}
           />
           <SlabGrid cx={240} cy={185} inView={inView} />
@@ -158,7 +158,7 @@ function ArchitectureSvg() {
             fill="transparent"
             stroke={CLUSTER_FRAME}
           />
-          <ClusterLabel x={100} y={385} text="PRODUCERS" color={MUTED} />
+          <ClusterLabel x={100} y={385} text="Producers" color={MUTED} />
 
           {/* Stats monitor — icon on top */}
           <IconTile x={240} y={470} label="Stats Monitor" variant="stats" />
@@ -185,7 +185,7 @@ function ArchitectureSvg() {
           <ClusterLabel
             x={550}
             y={315}
-            text="QUICX DAEMON"
+            text="Quicx daemon"
             color={ORANGE_BRIGHT}
             accent
           />
@@ -207,7 +207,7 @@ function ArchitectureSvg() {
             <ClusterLabel
               x={820}
               y={445}
-              text="PROCESSING"
+              text="Processing"
               color={MUTED}
               size={16}
             />
@@ -250,7 +250,7 @@ function ArchitectureSvg() {
             fill="transparent"
             stroke={CLUSTER_FRAME}
           />
-          <ClusterLabel x={1348} y={385} text="WORKERS" color={MUTED} />
+          <ClusterLabel x={1348} y={385} text="Workers" color={MUTED} />
 
           <WorkerTile x={1425} y={470} label="Worker 1" hitAt={inView ? HIT.worker : undefined} />
           <WorkerTile x={1425} y={600} label="Worker 2" />
@@ -384,7 +384,7 @@ function ClusterLabel({
       <rect
         x={x - 8}
         y={y - 15}
-        width={text.length * (size * 0.66) + 34}
+        width={text.length * (size * 0.5) + 34}
         height={26}
         rx={3}
         fill={LABEL_BG}
@@ -397,11 +397,9 @@ function ClusterLabel({
         x={x + 14}
         y={y + 3}
         fill={color}
-        fontFamily="var(--font-archivo), sans-serif"
+        fontFamily="var(--font-barlow), sans-serif"
         fontSize={size}
-        fontWeight={620}
-        letterSpacing={1.4}
-        style={{ fontStretch: "78%" }}
+        fontWeight={600}
       >
         {text}
       </text>
@@ -494,7 +492,7 @@ function Pill({
         y={y + (small ? 5 : 6)}
         textAnchor="middle"
         fill="#edf2f5"
-        fontFamily="var(--font-archivo), sans-serif"
+        fontFamily="var(--font-barlow), sans-serif"
         fontSize={small ? 16 : 17}
         fontWeight={500}
       >
@@ -581,7 +579,7 @@ function IconTile({
         y={y + 28}
         textAnchor="middle"
         fill="#edf2f5"
-        fontFamily="var(--font-archivo), sans-serif"
+        fontFamily="var(--font-barlow), sans-serif"
         fontSize={16}
         fontWeight={500}
       >
@@ -663,7 +661,7 @@ function WorkerTile({
         y={y + 28}
         textAnchor="middle"
         fill="#edf2f5"
-        fontFamily="var(--font-archivo), sans-serif"
+        fontFamily="var(--font-barlow), sans-serif"
         fontSize={16}
         fontWeight={500}
       >

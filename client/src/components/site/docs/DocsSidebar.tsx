@@ -46,7 +46,7 @@ export function DocsSidebar({
       {/* Mobile backdrop */}
       <div
         className={cn(
-          "fixed inset-0 z-[90] bg-black/60 transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-[90] bg-[#0c2233]/40 transition-opacity duration-300 lg:hidden",
           isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
         onClick={onClose}
@@ -66,7 +66,7 @@ export function DocsSidebar({
           <button
             type="button"
             onClick={onClose}
-            className="flex size-9 shrink-0 items-center justify-center rounded-[3px] text-quicx-muted transition-colors hover:bg-white/[0.04] hover:text-quicx-text lg:hidden"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-quicx-muted transition-colors hover:bg-quicx-text/[0.04] hover:text-quicx-text lg:hidden"
             aria-label="Close navigation"
           >
             <X className="size-4" />
@@ -76,7 +76,7 @@ export function DocsSidebar({
         <ul className="space-y-7 px-3">
           {groups.map((g) => (
             <li key={g.label}>
-              <h2 className="mb-2 px-3 caps-label text-quicx-dim">{g.label}</h2>
+              <h2 className="mb-1.5 px-3 caps-label text-quicx-text">{g.label}</h2>
               <ul>
                 {g.items.map((item) => {
                   const isActive = activeSlug === item.id;
@@ -87,14 +87,14 @@ export function DocsSidebar({
                         onClick={onClose}
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
-                          "flex w-full items-center justify-between gap-2 rounded-[3px] px-3 py-[7px] text-[14.5px] transition-colors",
+                          "flex w-full items-center justify-between gap-2 rounded-md px-3 py-[7px] text-[14.5px] transition-colors",
                           isActive
-                            ? "bg-quicx-bg-3 font-medium text-quicx-text"
-                            : "text-quicx-muted hover:bg-white/[0.03] hover:text-quicx-text"
+                            ? "bg-quicx-text/[0.06] font-medium text-quicx-text"
+                            : "text-quicx-muted hover:bg-quicx-text/[0.03] hover:text-quicx-text"
                         )}
                       >
                         {item.label}
-                        {isActive && <span aria-hidden className="size-1.5 shrink-0 bg-quicx-orange" />}
+                        {isActive && <span aria-hidden className="size-1.5 shrink-0 bg-quicx-text" />}
                       </Link>
                     </li>
                   );

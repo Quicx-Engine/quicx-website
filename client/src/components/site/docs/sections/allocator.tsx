@@ -26,7 +26,7 @@ export function AllocatorSection() {
 
       <SubHeading id="allocator-architecture">Architecture</SubHeading>
 
-      <div className="relative overflow-hidden rounded-[3px] border border-quicx-line bg-quicx-well">
+      <div className="relative overflow-hidden ink rounded-[3px] border border-quicx-line bg-quicx-well">
         <Image
           src="/apool-architecture.png"
           alt="apool v2 allocator diagram: one mapping of 508 pages of 16 KiB followed by 32-byte page records; size classes own lists of pages; freed blocks inside a page form an encoded free list; empty pages stay warm, then give their memory back to the OS."

@@ -6,7 +6,6 @@ export function SectionHeaderFor({ slug }: { slug: string }) {
   if (!m) return null;
   return (
     <SectionHeader
-      num={m.num}
       kicker={m.kicker}
       title={m.title}
       id={slug}
@@ -16,18 +15,15 @@ export function SectionHeaderFor({ slug }: { slug: string }) {
 }
 
 /**
- * The page title block: where the reader stands (section group and its manual
- * number), the title in the display voice, and the lede that answers what the
- * page is for.
+ * The page title block: where the reader stands (its section group), the
+ * title in the display voice, and the lede that answers what the page is for.
  */
 export function SectionHeader({
-  num,
   kicker,
   title,
   id,
   lede,
 }: {
-  num: string;
   kicker: string;
   title: string;
   id: string;
@@ -39,15 +35,12 @@ export function SectionHeader({
         <ol className="flex flex-wrap items-center gap-x-2 text-[13px] text-quicx-dim">
           <li>Docs</li>
           <li aria-hidden>/</li>
-          <li>{kicker}</li>
-          <li aria-hidden className="ml-auto font-mono text-[12px] text-quicx-dim">
-            {num}
-          </li>
+          <li className="text-quicx-muted">{kicker}</li>
         </ol>
       </nav>
-      <h1 className="display mt-5 text-[clamp(2.5rem,5.2vw,3.75rem)] text-quicx-text">{title}</h1>
+      <h1 className="display mt-4 text-[clamp(2.125rem,4vw,2.875rem)] text-quicx-text">{title}</h1>
       {lede && (
-        <p className="mt-6 max-w-[64ch] text-[18px] leading-[1.6] text-quicx-body">{lede}</p>
+        <p className="mt-5 max-w-[64ch] text-[18px] leading-[1.6] text-quicx-muted">{lede}</p>
       )}
     </header>
   );
@@ -55,7 +48,7 @@ export function SectionHeader({
 
 export function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="max-w-[70ch] space-y-5 text-[16px] leading-[1.75] text-quicx-body [&_a]:text-quicx-orange-bright [&_a]:underline [&_a]:decoration-quicx-orange/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-quicx-orange [&_em]:text-quicx-text [&_strong]:font-semibold [&_strong]:text-quicx-text">
+    <div className="max-w-[70ch] space-y-5 text-[16px] leading-[1.75] text-quicx-body [&_a]:text-quicx-text [&_a]:underline [&_a]:decoration-quicx-text/35 [&_a]:underline-offset-4 [&_a:hover]:decoration-quicx-orange [&_em]:text-quicx-text [&_strong]:font-semibold [&_strong]:text-quicx-text">
       {children}
     </div>
   );
@@ -63,7 +56,7 @@ export function Prose({ children }: { children: React.ReactNode }) {
 
 export function InlineCode({ children }: { children: React.ReactNode }) {
   return (
-    <code className="rounded-[3px] border border-quicx-line bg-white/[0.045] px-[0.35em] py-[0.1em] font-mono text-[0.86em] text-quicx-text [overflow-wrap:anywhere]">
+    <code className="rounded-[3px] border border-quicx-line bg-quicx-text/[0.045] px-[0.35em] py-[0.1em] font-mono text-[0.86em] text-quicx-text [overflow-wrap:anywhere]">
       {children}
     </code>
   );
@@ -107,7 +100,7 @@ export function KeyList({
           key={it.term}
           className="grid grid-cols-1 gap-1.5 py-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6"
         >
-          <dt className="font-mono text-[13.5px] leading-[1.7] text-quicx-orange-bright [overflow-wrap:anywhere]">
+          <dt className="font-mono text-[13.5px] leading-[1.7] text-quicx-text [overflow-wrap:anywhere]">
             {it.term}
           </dt>
           <dd className="text-[15px] leading-[1.7] text-quicx-body">{it.def}</dd>
@@ -135,7 +128,7 @@ export function Table({
               <th
                 key={i}
                 scope="col"
-                className="whitespace-nowrap py-3 pr-5 caps-label font-normal text-quicx-dim last:pr-0"
+                className="whitespace-nowrap py-3 pr-5 caps-label text-quicx-dim last:pr-0"
               >
                 {h}
               </th>
@@ -150,7 +143,7 @@ export function Table({
                   key={j}
                   className={
                     j === highlight
-                      ? "py-3 pr-5 align-top text-quicx-orange-bright last:pr-0"
+                      ? "py-3 pr-5 align-top font-medium text-quicx-text last:pr-0"
                       : j === 0
                         ? "py-3 pr-5 align-top text-quicx-text last:pr-0"
                         : "py-3 pr-5 align-top text-quicx-body last:pr-0"

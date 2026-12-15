@@ -9,25 +9,25 @@ const variants: Record<
 > = {
   note: {
     icon: Info,
-    frame: "border-[#7fb4d9]/30 bg-[#7fb4d9]/[0.05]",
-    accent: "text-[#9cc8e6]",
+    frame: "border-[#2f6c99]/25 bg-[#2f6c99]/[0.05]",
+    accent: "text-[#235a85]",
     label: "Note",
   },
   tip: {
     icon: Lightbulb,
-    frame: "border-[#6fcf9f]/30 bg-[#6fcf9f]/[0.05]",
-    accent: "text-[#8edbb3]",
+    frame: "border-[#1f7a52]/25 bg-[#1f7a52]/[0.05]",
+    accent: "text-[#17663f]",
     label: "Tip",
   },
   warn: {
     icon: TriangleAlert,
-    frame: "border-[#e8b54a]/35 bg-[#e8b54a]/[0.05]",
-    accent: "text-[#f0c66b]",
+    frame: "border-[#a86a00]/30 bg-[#e8b54a]/[0.08]",
+    accent: "text-[#8a5700]",
     label: "Heads up",
   },
   perf: {
     icon: Gauge,
-    frame: "border-quicx-orange/40 bg-quicx-orange/[0.06]",
+    frame: "border-quicx-orange/40 bg-quicx-orange/[0.05]",
     accent: "text-quicx-orange-bright",
     label: "Performance",
   },
@@ -53,7 +53,7 @@ export function Callout({
           <span className="text-[15px] font-semibold leading-snug text-quicx-text">{title}</span>
         )}
       </p>
-      <div className="mt-2 text-[15px] leading-[1.7] text-quicx-body [&_a]:text-quicx-orange-bright [&_a]:underline [&_a]:decoration-quicx-orange/40 [&_a]:underline-offset-4 [&_strong]:font-semibold [&_strong]:text-quicx-text">
+      <div className="mt-2 text-[15px] leading-[1.7] text-quicx-body [&_a]:text-quicx-text [&_a]:underline [&_a]:decoration-quicx-text/35 [&_a]:underline-offset-4 [&_strong]:font-semibold [&_strong]:text-quicx-text">
         {children}
       </div>
     </aside>

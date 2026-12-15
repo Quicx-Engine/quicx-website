@@ -1,8 +1,6 @@
 import { Header } from "@/components/site/Header";
-import { Hero } from "@/components/site/Hero";
-import { MeasuredResults } from "@/components/site/MeasuredResults";
-import { FeatureCards } from "@/components/site/FeatureCards";
-import { Architecture } from "@/components/site/Architecture";
+import { ArchitectureTour } from "@/components/site/tour/ArchitectureTour";
+import { TryIt } from "@/components/site/TryIt";
 import { HonestLimits } from "@/components/site/HonestLimits";
 import { CTABanner } from "@/components/site/CTABanner";
 import { Footer } from "@/components/site/Footer";
@@ -37,10 +35,8 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
-        <Hero />
-        <MeasuredResults />
-        <FeatureCards />
-        <Architecture />
+        <ArchitectureTour />
+        <TryIt />
         <HonestLimits />
         <CTABanner />
       </main>

@@ -70,14 +70,14 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well",
+        "ink overflow-hidden rounded-[3px] border border-quicx-line-strong bg-quicx-well",
         className
       )}
     >
       {(label || copyable) && (
         <div className="flex items-center justify-between gap-3 border-b border-quicx-line py-1.5 pl-4 pr-1.5">
           <span className="flex min-w-0 items-center gap-2 font-mono text-[12px] text-quicx-dim">
-            {isSession && <Terminal aria-hidden className="size-3.5 shrink-0 text-quicx-orange" />}
+            {isSession && <Terminal aria-hidden className="size-3.5 shrink-0 text-quicx-dim" />}
             <span className="truncate">{label}</span>
           </span>
           {copyable && <CopyButton code={copyText} />}
